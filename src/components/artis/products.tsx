@@ -254,7 +254,7 @@ export function ProductsSection() {
           className="flex flex-col items-center text-center mb-16 md:mb-20"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight holo-text">
-            Our Technologies
+            Our Products
           </h2>
           <p className="mt-4 text-base sm:text-lg text-white/50 max-w-2xl">
             Powering the Future of Intelligent Infrastructure
