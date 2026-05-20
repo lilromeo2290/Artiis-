@@ -1,38 +1,25 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Train, Upload, ArrowLeft } from "lucide-react"
+import { useState, useEffect, useCallback, useRef } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { Train, Upload, ArrowLeft, X, CheckCircle, AlertCircle, ImagePlus, Trash2 } from "lucide-react"
 import NextImage from "next/image"
 
 /* ─── Data ─── */
 
-interface ArtPicture {
-  id: number
-  title: string
-  aspect: "tall" | "wide" | "square"
-  src?: string
+interface GalleryImage {
+  filename: string
+  path: string
 }
-
-const artPictures: ArtPicture[] = [
-  { id: 1, title: "ART Station Platform", aspect: "tall", src: "/art/pictures/art-1.jpeg" },
-  { id: 2, title: "Autonomous Train Interior", aspect: "wide", src: "/art/pictures/art-2.jpeg" },
-  { id: 3, title: "Smart Control Dashboard", aspect: "square", src: "/art/pictures/art-3.jpeg" },
-  { id: 4, title: "ART Rail Corridor", aspect: "tall", src: "/art/pictures/art-4.jpeg" },
-  { id: 5, title: "Passenger Boarding Zone", aspect: "wide", src: "/art/pictures/art-5.jpeg" },
-  { id: 6, title: "AI Navigation System", aspect: "square", src: "/art/pictures/art-6.jpeg" },
-  { id: 7, title: "Night Operations View", aspect: "tall", src: "/art/pictures/art-7.jpeg" },
-  { id: 8, title: "ART Maintenance Bay", aspect: "wide", src: "/art/pictures/art-8.jpeg" },
-  { id: 9, title: "Smart Infrastructure Hub", aspect: "square", src: "/art/pictures/art-9.jpeg" },
-  { id: 10, title: "ART Command Center", aspect: "wide", src: "/art/pictures/art-10.jpeg" },
-]
 
 /* ─── Accent color ─── */
 
 const ACCENT = "#00E5FF"
+const FOLDER = "art/pictures"
 
 /* ─── Aspect ratio mapping ─── */
 
-const aspectMap: Record<ArtPicture["aspect"], string> = {
+const aspectMap: Record<string, string> = {
   tall: "aspect-[3/4]",
   wide: "aspect-[4/3]",
   square: "aspect-square",
@@ -57,7 +44,7 @@ const cardVariants = {
     y: 0,
     transition: {
       duration: 0.5,
-      delay: i * 0.08,
+      delay: i * 0.06,
       ease: [0.25, 0.4, 0.25, 1],
     },
   }),
@@ -65,8 +52,8 @@ const cardVariants = {
 
 /* ─── Picture Card ─── */
 
-function PictureCard({ item, index }: { item: ArtPicture; index: number }) {
-  const opacityBase = 0.06 + (item.id * 0.015)
+function PictureCard({ item, index, onDelete }: { item: GalleryImage; index: number; onDelete: (filename: string) => void }) {
+  const [hovered, setHovered] = useState(false)
 
   return (
     <motion.div
@@ -84,19 +71,12 @@ function PictureCard({ item, index }: { item: ArtPicture; index: number }) {
         background: "rgba(255, 255, 255, 0.03)",
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
-        border: "1px solid rgba(255, 255, 255, 0.06)",
+        border: `1px solid ${hovered ? `${ACCENT}44` : "rgba(255, 255, 255, 0.06)"}`,
+        boxShadow: hovered ? `0 0 30px ${ACCENT}15, 0 8px 32px rgba(0,0,0,0.4)` : "none",
         transition: "border-color 0.3s ease, box-shadow 0.3s ease",
       }}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget as HTMLElement
-        el.style.borderColor = `${ACCENT}44`
-        el.style.boxShadow = `0 0 30px ${ACCENT}15, 0 8px 32px rgba(0,0,0,0.4)`
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget as HTMLElement
-        el.style.borderColor = "rgba(255, 255, 255, 0.06)"
-        el.style.boxShadow = "none"
-      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
       {/* Top accent line */}
       <div
@@ -107,83 +87,44 @@ function PictureCard({ item, index }: { item: ArtPicture; index: number }) {
       />
 
       {/* Visual area */}
-      <div className={`relative ${aspectMap[item.aspect]} overflow-hidden`}>
-        {item.src ? (
-          <>
-            {/* Real image */}
-            <NextImage
-              src={item.src}
-              alt={item.title}
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
-            {/* Dark overlay for text readability */}
-            <div
-              className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none z-[1]"
-              style={{
-                background: "linear-gradient(to top, #0A0A0F, transparent)",
-              }}
-            />
-          </>
-        ) : (
-          <>
-            {/* Gradient background placeholder */}
-            <div
-              className="absolute inset-0"
-              style={{
-                background: `linear-gradient(135deg, ${ACCENT}${Math.round((opacityBase + 0.04) * 255).toString(16).padStart(2, "0")}, ${ACCENT}${Math.round(opacityBase * 255).toString(16).padStart(2, "0")})`,
-              }}
-            />
+      <div className="relative aspect-[4/3] overflow-hidden">
+        {/* Real image */}
+        <NextImage
+          src={item.path}
+          alt={item.filename}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
+        {/* Dark overlay for text readability */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none z-[1]"
+          style={{
+            background: "linear-gradient(to top, #0A0A0F, transparent)",
+          }}
+        />
 
-            {/* Grid pattern overlay */}
-            <div className="absolute inset-0 grid-bg opacity-60" />
-
-            {/* Decorative glow circles */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div
-                className="absolute w-24 h-24 rounded-full opacity-10 group-hover:opacity-20 transition-opacity duration-500"
-                style={{
-                  background: `radial-gradient(circle, ${ACCENT}40, transparent 70%)`,
-                }}
-              />
-              <div
-                className="absolute w-40 h-40 rounded-full opacity-5 group-hover:opacity-10 transition-opacity duration-500"
-                style={{
-                  background: `radial-gradient(circle, ${ACCENT}30, transparent 70%)`,
-                }}
-              />
-
-              {/* Center train icon with glow */}
-              <div
-                className="relative flex items-center justify-center w-14 h-14 rounded-xl opacity-30 group-hover:opacity-60 transition-all duration-500 group-hover:scale-110"
-                style={{
-                  background: `${ACCENT}15`,
-                  border: `1px solid ${ACCENT}25`,
-                  boxShadow: `0 0 20px ${ACCENT}10`,
-                }}
-              >
-                <Train
-                  className="w-6 h-6"
-                  style={{ color: ACCENT }}
-                />
-              </div>
-            </div>
-
-            {/* Bottom gradient overlay for text */}
-            <div
-              className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none"
-              style={{
-                background: "linear-gradient(to top, #0A0A0F, transparent)",
-              }}
-            />
-          </>
-        )}
+        {/* Delete button */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation()
+            onDelete(item.filename)
+          }}
+          className="absolute top-2 right-2 z-20 flex items-center justify-center w-8 h-8 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110"
+          style={{
+            background: "rgba(239, 68, 68, 0.8)",
+            backdropFilter: "blur(10px)",
+            border: "1px solid rgba(239, 68, 68, 0.5)",
+          }}
+          title="Delete image"
+        >
+          <Trash2 className="w-3.5 h-3.5 text-white" />
+        </button>
 
         {/* Title overlay */}
         <div className="absolute inset-x-0 bottom-0 p-4 z-10">
-          <h3 className="text-sm font-bold text-white leading-snug">
-            {item.title}
+          <h3 className="text-sm font-bold text-white leading-snug truncate">
+            {item.filename.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}
           </h3>
         </div>
       </div>
@@ -191,9 +132,295 @@ function PictureCard({ item, index }: { item: ArtPicture; index: number }) {
   )
 }
 
+/* ─── Upload Modal ─── */
+
+function UploadModal({ isOpen, onClose, onUploadComplete }: { isOpen: boolean; onClose: () => void; onUploadComplete: () => void }) {
+  const [files, setFiles] = useState<File[]>([])
+  const [uploading, setUploading] = useState(false)
+  const [progress, setProgress] = useState<Record<string, "pending" | "uploading" | "done" | "error">>({})
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const newFiles = Array.from(e.target.files)
+      setFiles((prev) => [...prev, ...newFiles])
+      setProgress((prev) => {
+        const updated = { ...prev }
+        newFiles.forEach((f) => {
+          updated[f.name] = "pending"
+        })
+        return updated
+      })
+    }
+  }
+
+  const removeFile = (index: number) => {
+    const fileName = files[index].name
+    setFiles((prev) => prev.filter((_, i) => i !== index))
+    setProgress((prev) => {
+      const updated = { ...prev }
+      delete updated[fileName]
+      return updated
+    })
+  }
+
+  const uploadAll = async () => {
+    setUploading(true)
+    for (const file of files) {
+      if (progress[file.name] === "done") continue
+
+      setProgress((prev) => ({ ...prev, [file.name]: "uploading" }))
+
+      try {
+        const formData = new FormData()
+        formData.append("file", file)
+        formData.append("folder", FOLDER)
+
+        const res = await fetch("/api/upload", {
+          method: "POST",
+          body: formData,
+        })
+
+        if (res.ok) {
+          setProgress((prev) => ({ ...prev, [file.name]: "done" }))
+        } else {
+          setProgress((prev) => ({ ...prev, [file.name]: "error" }))
+        }
+      } catch {
+        setProgress((prev) => ({ ...prev, [file.name]: "error" }))
+      }
+    }
+    setUploading(false)
+    onUploadComplete()
+  }
+
+  const doneCount = Object.values(progress).filter((s) => s === "done").length
+  const allDone = files.length > 0 && doneCount === files.length
+
+  const handleClose = () => {
+    if (!uploading) {
+      setFiles([])
+      setProgress({})
+      onClose()
+    }
+  }
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}
+          onClick={handleClose}
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0, y: 20 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.9, opacity: 0, y: 20 }}
+            transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+            className="relative w-full max-w-xl rounded-2xl overflow-hidden"
+            style={{
+              background: "rgba(15, 15, 25, 0.98)",
+              border: `1px solid ${ACCENT}30`,
+              boxShadow: `0 0 60px ${ACCENT}10, 0 25px 50px rgba(0,0,0,0.5)`,
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between p-5 border-b border-white/[0.06]">
+              <div className="flex items-center gap-3">
+                <div
+                  className="flex items-center justify-center w-9 h-9 rounded-lg"
+                  style={{
+                    background: `${ACCENT}15`,
+                    border: `1px solid ${ACCENT}25`,
+                  }}
+                >
+                  <ImagePlus className="w-4.5 h-4.5" style={{ color: ACCENT }} />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white">Upload Pictures</h3>
+                  <p className="text-xs text-white/40 mt-0.5">ART Gallery</p>
+                </div>
+              </div>
+              <button
+                onClick={handleClose}
+                className="flex items-center justify-center w-8 h-8 rounded-lg transition-colors hover:bg-white/[0.06]"
+                disabled={uploading}
+              >
+                <X className="w-4 h-4 text-white/60" />
+              </button>
+            </div>
+
+            {/* Drop zone */}
+            <div className="p-5">
+              <div
+                className="relative flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-8 transition-all duration-300 cursor-pointer"
+                style={{
+                  borderColor: `${ACCENT}30`,
+                  background: `${ACCENT}05`,
+                }}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <div
+                  className="flex items-center justify-center w-14 h-14 rounded-xl"
+                  style={{
+                    background: `${ACCENT}10`,
+                    border: `1px solid ${ACCENT}20`,
+                  }}
+                >
+                  <Upload className="w-6 h-6" style={{ color: ACCENT }} />
+                </div>
+                <div className="text-center">
+                  <p className="text-sm font-medium text-white/80">Click to select images</p>
+                  <p className="text-xs text-white/40 mt-1">JPG, PNG, GIF, WebP — No limit</p>
+                </div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  multiple
+                  accept="image/*"
+                  onChange={handleFileSelect}
+                  className="hidden"
+                />
+              </div>
+            </div>
+
+            {/* File list */}
+            {files.length > 0 && (
+              <div className="px-5 pb-3">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-medium text-white/50 uppercase tracking-wider">
+                    {files.length} file{files.length > 1 ? "s" : ""} selected
+                  </span>
+                  {!uploading && (
+                    <button
+                      onClick={() => {
+                        setFiles([])
+                        setProgress({})
+                      }}
+                      className="text-xs text-red-400/70 hover:text-red-400 transition-colors"
+                    >
+                      Clear all
+                    </button>
+                  )}
+                </div>
+                <div className="max-h-48 overflow-y-auto flex flex-col gap-2 pr-1 custom-scrollbar">
+                  {files.map((file, i) => (
+                    <div
+                      key={`${file.name}-${i}`}
+                      className="flex items-center gap-3 rounded-lg px-3 py-2"
+                      style={{
+                        background: "rgba(255,255,255,0.03)",
+                        border: "1px solid rgba(255,255,255,0.06)",
+                      }}
+                    >
+                      {progress[file.name] === "done" ? (
+                        <CheckCircle className="w-4 h-4 text-green-400 shrink-0" />
+                      ) : progress[file.name] === "error" ? (
+                        <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                      ) : progress[file.name] === "uploading" ? (
+                        <div className="w-4 h-4 border-2 border-t-transparent rounded-full animate-spin shrink-0" style={{ borderColor: `${ACCENT} transparent transparent transparent` }} />
+                      ) : (
+                        <div className="w-4 h-4 rounded shrink-0" style={{ background: "rgba(255,255,255,0.1)" }} />
+                      )}
+
+                      <span className="text-xs text-white/70 truncate flex-1">{file.name}</span>
+                      <span className="text-[10px] text-white/30 shrink-0">
+                        {(file.size / 1024).toFixed(0)} KB
+                      </span>
+
+                      {!uploading && progress[file.name] !== "done" && (
+                        <button
+                          onClick={() => removeFile(i)}
+                          className="flex items-center justify-center w-5 h-5 rounded transition-colors hover:bg-white/[0.06]"
+                        >
+                          <X className="w-3 h-3 text-white/40" />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Footer */}
+            <div className="p-5 border-t border-white/[0.06] flex items-center justify-between">
+              <span className="text-xs text-white/30">
+                {doneCount > 0 ? `${doneCount}/${files.length} uploaded` : ""}
+              </span>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={handleClose}
+                  className="px-4 py-2 rounded-lg text-xs font-medium text-white/60 transition-colors hover:bg-white/[0.04]"
+                  disabled={uploading}
+                >
+                  {allDone ? "Close" : "Cancel"}
+                </button>
+                {files.length > 0 && !allDone && (
+                  <button
+                    onClick={uploadAll}
+                    disabled={uploading}
+                    className="px-5 py-2 rounded-lg text-xs font-semibold transition-all duration-300 disabled:opacity-50"
+                    style={{
+                      background: uploading ? `${ACCENT}30` : ACCENT,
+                      color: uploading ? "rgba(255,255,255,0.5)" : "#0A0A0F",
+                      boxShadow: uploading ? "none" : `0 0 20px ${ACCENT}40`,
+                    }}
+                  >
+                    {uploading ? "Uploading..." : `Upload ${files.length} File${files.length > 1 ? "s" : ""}`}
+                  </button>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
 /* ─── Main Section ─── */
 
 export function ArtPictures() {
+  const [images, setImages] = useState<GalleryImage[]>([])
+  const [uploadOpen, setUploadOpen] = useState(false)
+  const [loading, setLoading] = useState(true)
+
+  const fetchImages = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/images?folder=${FOLDER}`)
+      if (res.ok) {
+        const data = await res.json()
+        setImages(data.images || [])
+      }
+    } catch {
+      // silently fail
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    fetchImages()
+  }, [fetchImages])
+
+  const handleDelete = async (filename: string) => {
+    try {
+      const res = await fetch(`/api/images/delete?folder=${FOLDER}&filename=${encodeURIComponent(filename)}`, {
+        method: "DELETE",
+      })
+      if (res.ok) {
+        setImages((prev) => prev.filter((img) => img.filename !== filename))
+      }
+    } catch {
+      // silently fail
+    }
+  }
+
   return (
     <section id="art-pictures" className="relative w-full py-20 md:py-28 lg:py-32 bg-[#0A0A0F]">
       {/* Background grid */}
@@ -230,14 +457,48 @@ export function ArtPictures() {
           </p>
         </motion.div>
 
-        {/* Masonry gallery grid */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
-          {artPictures.map((item, index) => (
-            <PictureCard key={item.id} item={item} index={index} />
-          ))}
+        {/* Image count */}
+        <div className="flex items-center justify-between mb-6">
+          <span className="text-xs text-white/40 uppercase tracking-wider">
+            {images.length} image{images.length !== 1 ? "s" : ""}
+          </span>
         </div>
 
+        {/* Loading state */}
+        {loading && (
+          <div className="flex items-center justify-center py-20">
+            <div
+              className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin"
+              style={{ borderColor: `${ACCENT} transparent transparent transparent` }}
+            />
+          </div>
+        )}
 
+        {/* Empty state */}
+        {!loading && images.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-20 text-center">
+            <div
+              className="flex items-center justify-center w-16 h-16 rounded-2xl mb-4"
+              style={{
+                background: `${ACCENT}10`,
+                border: `1px solid ${ACCENT}20`,
+              }}
+            >
+              <Train className="w-8 h-8" style={{ color: ACCENT, opacity: 0.5 }} />
+            </div>
+            <p className="text-white/50 text-sm">No pictures yet</p>
+            <p className="text-white/30 text-xs mt-1">Click the upload button to add images</p>
+          </div>
+        )}
+
+        {/* Masonry gallery grid */}
+        {!loading && images.length > 0 && (
+          <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4">
+            {images.map((item, index) => (
+              <PictureCard key={item.filename} item={item} index={index} onDelete={handleDelete} />
+            ))}
+          </div>
+        )}
 
         {/* Upload button */}
         <motion.div
@@ -245,9 +506,10 @@ export function ArtPictures() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-6 flex justify-center"
+          className="mt-8 flex justify-center"
         >
           <button
+            onClick={() => setUploadOpen(true)}
             className="group relative inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 cursor-pointer"
             style={{
               background: "rgba(0, 229, 255, 0.08)",
@@ -274,6 +536,13 @@ export function ArtPictures() {
           </button>
         </motion.div>
       </div>
+
+      {/* Upload Modal */}
+      <UploadModal
+        isOpen={uploadOpen}
+        onClose={() => setUploadOpen(false)}
+        onUploadComplete={fetchImages}
+      />
     </section>
   )
 }
