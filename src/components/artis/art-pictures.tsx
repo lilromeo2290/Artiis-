@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Train, Upload, ArrowLeft } from "lucide-react"
+import NextImage from "next/image"
 
 /* ─── Data ─── */
 
@@ -9,10 +10,11 @@ interface ArtPicture {
   id: number
   title: string
   aspect: "tall" | "wide" | "square"
+  src?: string
 }
 
 const artPictures: ArtPicture[] = [
-  { id: 1, title: "ART Station Platform", aspect: "tall" },
+  { id: 1, title: "ART Station Platform", aspect: "tall", src: "/art/pictures/art-1.jpeg" },
   { id: 2, title: "Autonomous Train Interior", aspect: "wide" },
   { id: 3, title: "Smart Control Dashboard", aspect: "square" },
   { id: 4, title: "ART Rail Corridor", aspect: "tall" },
@@ -104,55 +106,77 @@ function PictureCard({ item, index }: { item: ArtPicture; index: number }) {
 
       {/* Visual area */}
       <div className={`relative ${aspectMap[item.aspect]} overflow-hidden`}>
-        {/* Gradient background placeholder */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `linear-gradient(135deg, ${ACCENT}${Math.round((opacityBase + 0.04) * 255).toString(16).padStart(2, "0")}, ${ACCENT}${Math.round(opacityBase * 255).toString(16).padStart(2, "0")})`,
-          }}
-        />
-
-        {/* Grid pattern overlay */}
-        <div className="absolute inset-0 grid-bg opacity-60" />
-
-        {/* Decorative glow circles */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div
-            className="absolute w-24 h-24 rounded-full opacity-10 group-hover:opacity-20 transition-opacity duration-500"
-            style={{
-              background: `radial-gradient(circle, ${ACCENT}40, transparent 70%)`,
-            }}
-          />
-          <div
-            className="absolute w-40 h-40 rounded-full opacity-5 group-hover:opacity-10 transition-opacity duration-500"
-            style={{
-              background: `radial-gradient(circle, ${ACCENT}30, transparent 70%)`,
-            }}
-          />
-
-          {/* Center train icon with glow */}
-          <div
-            className="relative flex items-center justify-center w-14 h-14 rounded-xl opacity-30 group-hover:opacity-60 transition-all duration-500 group-hover:scale-110"
-            style={{
-              background: `${ACCENT}15`,
-              border: `1px solid ${ACCENT}25`,
-              boxShadow: `0 0 20px ${ACCENT}10`,
-            }}
-          >
-            <Train
-              className="w-6 h-6"
-              style={{ color: ACCENT }}
+        {item.src ? (
+          <>
+            {/* Real image */}
+            <NextImage
+              src={item.src}
+              alt={item.title}
+              fill
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />
-          </div>
-        </div>
+            {/* Dark overlay for text readability */}
+            <div
+              className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none z-[1]"
+              style={{
+                background: "linear-gradient(to top, #0A0A0F, transparent)",
+              }}
+            />
+          </>
+        ) : (
+          <>
+            {/* Gradient background placeholder */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `linear-gradient(135deg, ${ACCENT}${Math.round((opacityBase + 0.04) * 255).toString(16).padStart(2, "0")}, ${ACCENT}${Math.round(opacityBase * 255).toString(16).padStart(2, "0")})`,
+              }}
+            />
 
-        {/* Bottom gradient overlay for text */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none"
-          style={{
-            background: "linear-gradient(to top, #0A0A0F, transparent)",
-          }}
-        />
+            {/* Grid pattern overlay */}
+            <div className="absolute inset-0 grid-bg opacity-60" />
+
+            {/* Decorative glow circles */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div
+                className="absolute w-24 h-24 rounded-full opacity-10 group-hover:opacity-20 transition-opacity duration-500"
+                style={{
+                  background: `radial-gradient(circle, ${ACCENT}40, transparent 70%)`,
+                }}
+              />
+              <div
+                className="absolute w-40 h-40 rounded-full opacity-5 group-hover:opacity-10 transition-opacity duration-500"
+                style={{
+                  background: `radial-gradient(circle, ${ACCENT}30, transparent 70%)`,
+                }}
+              />
+
+              {/* Center train icon with glow */}
+              <div
+                className="relative flex items-center justify-center w-14 h-14 rounded-xl opacity-30 group-hover:opacity-60 transition-all duration-500 group-hover:scale-110"
+                style={{
+                  background: `${ACCENT}15`,
+                  border: `1px solid ${ACCENT}25`,
+                  boxShadow: `0 0 20px ${ACCENT}10`,
+                }}
+              >
+                <Train
+                  className="w-6 h-6"
+                  style={{ color: ACCENT }}
+                />
+              </div>
+            </div>
+
+            {/* Bottom gradient overlay for text */}
+            <div
+              className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none"
+              style={{
+                background: "linear-gradient(to top, #0A0A0F, transparent)",
+              }}
+            />
+          </>
+        )}
 
         {/* Title overlay */}
         <div className="absolute inset-x-0 bottom-0 p-4 z-10">
