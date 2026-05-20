@@ -287,29 +287,16 @@ export function Navigation() {
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <a href="#home" className="group relative flex items-center gap-2.5">
-            <div className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+          <a href="#home" className="group relative flex items-center">
+            <div className="relative h-11 w-11 sm:h-12 sm:w-12 rounded-xl overflow-hidden border border-white/[0.08] bg-white/[0.03] transition-all duration-300 group-hover:border-[#00E5FF]/30 group-hover:shadow-[0_0_20px_rgba(0,229,255,0.2)]">
               <NextImage
                 src="/artis-logo.jpeg"
-                alt="ARTiS Logo"
+                alt="ARTiS"
                 fill
                 className="object-cover"
                 priority
               />
             </div>
-            <motion.span
-              className="holo-text text-xl font-bold tracking-widest sm:text-2xl"
-              animate={{
-                textShadow: [
-                  "0 0 10px rgba(0,229,255,0)",
-                  "0 0 20px rgba(0,229,255,0.4)",
-                  "0 0 10px rgba(0,229,255,0)",
-                ],
-              }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            >
-              ARTiS
-            </motion.span>
             <span className="absolute -inset-2 rounded-lg opacity-0 transition-opacity group-hover:opacity-100 glow-cyan" />
           </a>
 
@@ -412,18 +399,15 @@ export function Navigation() {
           className="border-l border-white/[0.06] bg-[#0A0A0F]/95 backdrop-blur-xl w-[300px] sm:w-[340px]"
         >
           <SheetHeader>
-            <SheetTitle className="flex items-center gap-2.5">
-              <div className="relative h-8 w-8 rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+            <SheetTitle>
+              <div className="relative h-10 w-10 rounded-xl overflow-hidden border border-white/[0.08] bg-white/[0.03]">
                 <NextImage
                   src="/artis-logo.jpeg"
-                  alt="ARTiS Logo"
+                  alt="ARTiS"
                   fill
                   className="object-cover"
                 />
               </div>
-              <span className="holo-text text-lg font-bold tracking-widest">
-                ARTiS
-              </span>
             </SheetTitle>
           </SheetHeader>
 
