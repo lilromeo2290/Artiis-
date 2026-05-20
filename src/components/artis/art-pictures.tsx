@@ -23,6 +23,7 @@ const artPictures: ArtPicture[] = [
   { id: 7, title: "Night Operations View", aspect: "tall", src: "/art/pictures/art-7.jpeg" },
   { id: 8, title: "ART Maintenance Bay", aspect: "wide", src: "/art/pictures/art-8.jpeg" },
   { id: 9, title: "Smart Infrastructure Hub", aspect: "square", src: "/art/pictures/art-9.jpeg" },
+  { id: 10, title: "ART Command Center", aspect: "wide", src: "/art/pictures/art-10.jpeg" },
 ]
 
 /* ─── Accent color ─── */
