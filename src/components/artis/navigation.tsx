@@ -17,6 +17,7 @@ import {
   Image,
   ChevronRight,
 } from "lucide-react"
+import NextImage from "next/image"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -286,7 +287,16 @@ export function Navigation() {
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <a href="#home" className="group relative flex items-center gap-2">
+          <a href="#home" className="group relative flex items-center gap-2.5">
+            <div className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+              <NextImage
+                src="/artis-logo.jpeg"
+                alt="ARTiS Logo"
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
             <motion.span
               className="holo-text text-xl font-bold tracking-widest sm:text-2xl"
               animate={{
@@ -402,8 +412,18 @@ export function Navigation() {
           className="border-l border-white/[0.06] bg-[#0A0A0F]/95 backdrop-blur-xl w-[300px] sm:w-[340px]"
         >
           <SheetHeader>
-            <SheetTitle className="holo-text text-lg font-bold tracking-widest">
-              ARTiS
+            <SheetTitle className="flex items-center gap-2.5">
+              <div className="relative h-8 w-8 rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+                <NextImage
+                  src="/artis-logo.jpeg"
+                  alt="ARTiS Logo"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <span className="holo-text text-lg font-bold tracking-widest">
+                ARTiS
+              </span>
             </SheetTitle>
           </SheetHeader>
 
