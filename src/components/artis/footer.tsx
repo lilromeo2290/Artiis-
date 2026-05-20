@@ -19,11 +19,8 @@ import NextImage from "next/image"
 const footerLinks = {
   Products: [
     "Autonomous Rapid Transit",
-    "CSP Solar Power",
     "Waste-to-Energy",
     "RBM Building System",
-    "5G/6G Networks",
-    "Anti-Corruption Systems",
     "AI Body Camera",
   ],
   Company: [

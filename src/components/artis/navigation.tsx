@@ -6,11 +6,8 @@ import {
   Menu,
   ChevronDown,
   Train,
-  Sun,
   Recycle,
   Building2,
-  Satellite,
-  Shield,
   Camera,
   Info,
   Users,
@@ -60,13 +57,6 @@ const menuItems: MenuItem[] = [
         color: "#00E5FF",
       },
       {
-        label: "CSP Thermal Solar Power",
-        href: "#product-csp",
-        icon: Sun,
-        description: "Utility-scale concentrated solar energy",
-        color: "#FFB800",
-      },
-      {
         label: "WTE Waste-to-Energy",
         href: "#product-wte",
         icon: Recycle,
@@ -80,20 +70,7 @@ const menuItems: MenuItem[] = [
         description: "Ultra-fast modular construction",
         color: "#FF6B35",
       },
-      {
-        label: "5G / 6G / AI / Satellite",
-        href: "#product-5g-6g-ai-satellite",
-        icon: Satellite,
-        description: "Defense-grade telecom infrastructure",
-        color: "#8B5CF6",
-      },
-      {
-        label: "Anti-Corruption Platform",
-        href: "#anti-corruption",
-        icon: Shield,
-        description: "Blockchain auditing & fraud detection",
-        color: "#EF4444",
-      },
+
       {
         label: "Smart AI Body Camera",
         href: "#body-camera",

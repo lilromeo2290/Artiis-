@@ -3,11 +3,8 @@
 import { motion } from "framer-motion"
 import {
   Train,
-  Sun,
   Recycle,
   Building2,
-  Satellite,
-  Shield,
   Camera,
   type LucideIcon,
 } from "lucide-react"
@@ -39,21 +36,6 @@ const products: Product[] = [
       "Next-generation autonomous rail transportation with AI-powered optimization for smart urban mobility.",
   },
   {
-    name: "CSP",
-    subtitle: "Thermal Solar Power",
-    icon: Sun,
-    color: "#FFB800",
-    href: "#product-csp",
-    features: [
-      "10MW to 500MW deployments",
-      "Thermal storage integration",
-      "Smart grid optimization",
-      "Utility-scale systems",
-    ],
-    description:
-      "Utility-scale concentrated solar power systems with advanced thermal storage and smart grid integration.",
-  },
-  {
     name: "WTE",
     subtitle: "Waste-to-Energy Plant",
     icon: Recycle,
@@ -83,36 +65,7 @@ const products: Product[] = [
     description:
       "Revolutionary modular building system for rapid deployment of smart infrastructure and housing.",
   },
-  {
-    name: "5G / 6G / AI / Satellite",
-    subtitle: "Network",
-    icon: Satellite,
-    color: "#8B5CF6",
-    href: "#product-5g-6g-ai-satellite",
-    features: [
-      "AI-powered telecom",
-      "Smart city connectivity",
-      "Secure satellite comms",
-      "Edge AI systems",
-    ],
-    description:
-      "Defense-grade telecommunications infrastructure with AI-powered edge computing and satellite integration.",
-  },
-  {
-    name: "Anti-Corruption",
-    subtitle: "Systems",
-    icon: Shield,
-    color: "#EF4444",
-    href: "#anti-corruption",
-    features: [
-      "AI transparency monitoring",
-      "Blockchain auditing",
-      "Smart government oversight",
-      "Fraud detection",
-    ],
-    description:
-      "AI-driven anti-corruption platform with blockchain integrity verification and real-time fraud detection.",
-  },
+
   {
     name: "Smart AI Body Camera",
     subtitle: "Law Enforcement",
