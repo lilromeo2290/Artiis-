@@ -15,13 +15,11 @@ interface ArtPicture {
 
 const artPictures: ArtPicture[] = [
   { id: 1, title: "ART Station Platform", aspect: "tall", src: "/art/pictures/art-1.jpeg" },
-  { id: 2, title: "Autonomous Train Interior", aspect: "wide" },
-  { id: 3, title: "Smart Control Dashboard", aspect: "square" },
-  { id: 4, title: "ART Rail Corridor", aspect: "tall" },
-  { id: 5, title: "Passenger Boarding Zone", aspect: "wide" },
-  { id: 6, title: "AI Navigation System", aspect: "square" },
-  { id: 7, title: "Night Operations View", aspect: "tall" },
-  { id: 8, title: "ART Maintenance Bay", aspect: "wide" },
+  { id: 2, title: "Autonomous Train Interior", aspect: "wide", src: "/art/pictures/art-2.jpeg" },
+  { id: 3, title: "Smart Control Dashboard", aspect: "square", src: "/art/pictures/art-3.jpeg" },
+  { id: 4, title: "ART Rail Corridor", aspect: "tall", src: "/art/pictures/art-4.jpeg" },
+  { id: 5, title: "Passenger Boarding Zone", aspect: "wide", src: "/art/pictures/art-5.jpeg" },
+  { id: 6, title: "AI Navigation System", aspect: "square", src: "/art/pictures/art-6.jpeg" },
 ]
 
 /* ─── Accent color ─── */
@@ -235,16 +233,7 @@ export function ArtPictures() {
           ))}
         </div>
 
-        {/* Note */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-12 text-center text-sm text-white/30"
-        >
-          Images will be updated with actual project photography.
-        </motion.p>
+
 
         {/* Upload button */}
         <motion.div
