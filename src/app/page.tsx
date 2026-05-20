@@ -10,7 +10,6 @@ import { OurTeam } from "@/components/artis/our-team"
 import { SmartCities } from "@/components/artis/smart-cities"
 import AntiCorruption from "@/components/artis/anti-corruption"
 import BodyCamera from "@/components/artis/body-camera"
-import GlobeSection from "@/components/artis/globe-section"
 import StatsSection from "@/components/artis/stats-section"
 import Sustainability from "@/components/artis/sustainability"
 import Partners from "@/components/artis/partners"
@@ -28,7 +27,6 @@ export default function Home() {
       <RbmPictures />
       <AboutUs />
       <OurTeam />
-      <GlobeSection />
       <StatsSection />
       <SmartCities />
       <AntiCorruption />
