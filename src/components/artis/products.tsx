@@ -1,0 +1,279 @@
+'use client'
+
+import { motion } from "framer-motion"
+import {
+  Train,
+  Sun,
+  Recycle,
+  Building2,
+  Satellite,
+  Shield,
+  Camera,
+  type LucideIcon,
+} from "lucide-react"
+
+interface Product {
+  name: string
+  subtitle: string
+  icon: LucideIcon
+  color: string
+  features: string[]
+  description: string
+}
+
+const products: Product[] = [
+  {
+    name: "ART",
+    subtitle: "Autonomous Rapid Transit",
+    icon: Train,
+    color: "#00E5FF",
+    features: [
+      "AI-driven traffic optimization",
+      "Smart station ecosystem",
+      "Low-emission urban mobility",
+      "Autonomous rail systems",
+    ],
+    description:
+      "Next-generation autonomous rail transportation with AI-powered optimization for smart urban mobility.",
+  },
+  {
+    name: "CSP",
+    subtitle: "Thermal Solar Power",
+    icon: Sun,
+    color: "#FFB800",
+    features: [
+      "10MW to 500MW deployments",
+      "Thermal storage integration",
+      "Smart grid optimization",
+      "Utility-scale systems",
+    ],
+    description:
+      "Utility-scale concentrated solar power systems with advanced thermal storage and smart grid integration.",
+  },
+  {
+    name: "WTE",
+    subtitle: "Waste-to-Energy Plant",
+    icon: Recycle,
+    color: "#00FF88",
+    features: [
+      "AI-powered waste management",
+      "Clean energy conversion",
+      "Carbon reduction",
+      "Circular economy",
+    ],
+    description:
+      "AI-optimized waste-to-energy infrastructure converting urban waste into clean power and resources.",
+  },
+  {
+    name: "RBM",
+    subtitle: "Building System",
+    icon: Building2,
+    color: "#FF6B35",
+    features: [
+      "Ultra-fast modular construction",
+      "Smart prefabrication",
+      "Disaster recovery",
+      "Scalable housing",
+    ],
+    description:
+      "Revolutionary modular building system for rapid deployment of smart infrastructure and housing.",
+  },
+  {
+    name: "5G / 6G / AI / Satellite",
+    subtitle: "Network",
+    icon: Satellite,
+    color: "#8B5CF6",
+    features: [
+      "AI-powered telecom",
+      "Smart city connectivity",
+      "Secure satellite comms",
+      "Edge AI systems",
+    ],
+    description:
+      "Defense-grade telecommunications infrastructure with AI-powered edge computing and satellite integration.",
+  },
+  {
+    name: "Anti-Corruption",
+    subtitle: "Systems",
+    icon: Shield,
+    color: "#EF4444",
+    features: [
+      "AI transparency monitoring",
+      "Blockchain auditing",
+      "Smart government oversight",
+      "Fraud detection",
+    ],
+    description:
+      "AI-driven anti-corruption platform with blockchain integrity verification and real-time fraud detection.",
+  },
+  {
+    name: "Smart AI Body Camera",
+    subtitle: "Law Enforcement",
+    icon: Camera,
+    color: "#06B6D4",
+    features: [
+      "Native 5G connectivity",
+      "Real-time streaming",
+      "AI face blurring",
+      "Cloud evidence management",
+    ],
+    description:
+      "Law-enforcement grade AI body camera with 5G streaming, edge AI processing, and secure cloud evidence management.",
+  },
+]
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+}
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.25, 0.4, 0.25, 1],
+    },
+  },
+}
+
+function ProductCard({ product, index }: { product: Product; index: number }) {
+  const Icon = product.icon
+  const color = product.color
+
+  return (
+    <motion.div
+      variants={cardVariants}
+      whileHover={{
+        y: -8,
+        scale: 1.02,
+        transition: { duration: 0.3, ease: "easeOut" },
+      }}
+      className="group relative flex flex-col overflow-hidden rounded-xl"
+      style={{
+        background: "rgba(255, 255, 255, 0.03)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        border: `1px solid rgba(255, 255, 255, 0.06)`,
+        transition: "border-color 0.3s ease, box-shadow 0.3s ease",
+      }}
+      onMouseEnter={(e) => {
+        const el = e.currentTarget as HTMLElement
+        el.style.borderColor = `${color}44`
+        el.style.boxShadow = `0 0 30px ${color}15, 0 8px 32px rgba(0,0,0,0.4)`
+      }}
+      onMouseLeave={(e) => {
+        const el = e.currentTarget as HTMLElement
+        el.style.borderColor = "rgba(255, 255, 255, 0.06)"
+        el.style.boxShadow = "none"
+      }}
+    >
+      {/* Colored top accent line */}
+      <div
+        className="h-[2px] w-full"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${color}, transparent)`,
+        }}
+      />
+
+      <div className="flex flex-col gap-4 p-6">
+        {/* Icon with glow */}
+        <div className="relative flex items-center justify-center w-12 h-12 rounded-lg self-start">
+          <div
+            className="absolute inset-0 rounded-lg opacity-20 group-hover:opacity-40 transition-opacity duration-300"
+            style={{
+              background: color,
+              filter: "blur(12px)",
+            }}
+          />
+          <div
+            className="relative flex items-center justify-center w-12 h-12 rounded-lg"
+            style={{
+              background: `${color}15`,
+              border: `1px solid ${color}30`,
+            }}
+          >
+            <Icon
+              className="w-5 h-5"
+              style={{ color }}
+            />
+          </div>
+        </div>
+
+        {/* Product name */}
+        <div>
+          <h3 className="text-lg font-bold text-white leading-tight">
+            {product.name}
+          </h3>
+          <p className="text-sm text-white/50 mt-0.5">{product.subtitle}</p>
+        </div>
+
+        {/* Description */}
+        <p className="text-sm text-white/60 leading-relaxed">
+          {product.description}
+        </p>
+
+        {/* Feature list */}
+        <ul className="flex flex-col gap-2 mt-auto">
+          {product.features.map((feature, i) => (
+            <li key={i} className="flex items-center gap-2.5 text-sm">
+              <span
+                className="w-1.5 h-1.5 rounded-full shrink-0"
+                style={{ background: color, boxShadow: `0 0 6px ${color}60` }}
+              />
+              <span className="text-white/70">{feature}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.div>
+  )
+}
+
+export function ProductsSection() {
+  return (
+    <section className="relative w-full py-20 md:py-28 lg:py-32">
+      {/* Background grid */}
+      <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease: [0.25, 0.4, 0.25, 1] }}
+          className="flex flex-col items-center text-center mb-16 md:mb-20"
+        >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight holo-text">
+            Our Technologies
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-white/50 max-w-2xl">
+            Powering the Future of Intelligent Infrastructure
+          </p>
+        </motion.div>
+
+        {/* Products grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6"
+        >
+          {products.map((product, index) => (
+            <ProductCard key={product.name} product={product} index={index} />
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  )
+}
