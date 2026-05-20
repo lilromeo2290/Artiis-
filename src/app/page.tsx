@@ -7,7 +7,6 @@ import { ArtPictures } from "@/components/artis/art-pictures"
 import { RbmPictures } from "@/components/artis/rbm-pictures"
 import { AboutUs } from "@/components/artis/about-us"
 import { OurTeam } from "@/components/artis/our-team"
-import { SmartCities } from "@/components/artis/smart-cities"
 import AntiCorruption from "@/components/artis/anti-corruption"
 import BodyCamera from "@/components/artis/body-camera"
 import Sustainability from "@/components/artis/sustainability"
@@ -26,7 +25,6 @@ export default function Home() {
       <RbmPictures />
       <AboutUs />
       <OurTeam />
-      <SmartCities />
       <AntiCorruption />
       <BodyCamera />
       <Sustainability />
