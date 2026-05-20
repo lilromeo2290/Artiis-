@@ -23,6 +23,7 @@ const footerLinks = {
     "Waste-to-Energy",
     "5G/6G Networks",
     "RBM Building System",
+    "Stop Corruption",
     "AI Body Camera",
   ],
   Company: [

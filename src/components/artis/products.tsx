@@ -7,6 +7,7 @@ import {
   Recycle,
   Building2,
   Satellite,
+  Shield,
   Camera,
   type LucideIcon,
 } from "lucide-react"
@@ -98,6 +99,21 @@ const products: Product[] = [
       "Revolutionary modular building system for rapid deployment of smart infrastructure and housing.",
   },
 
+  {
+    name: "Stop Corruption",
+    subtitle: "Intelligence Platform",
+    icon: Shield,
+    color: "#EF4444",
+    href: "#anti-corruption",
+    features: [
+      "AI transparency monitoring",
+      "Blockchain auditing",
+      "Smart government oversight",
+      "Fraud detection",
+    ],
+    description:
+      "AI-driven anti-corruption platform with blockchain integrity verification and real-time fraud detection.",
+  },
   {
     name: "Smart AI Body Camera",
     subtitle: "Law Enforcement",

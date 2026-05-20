@@ -10,6 +10,7 @@ import {
   Recycle,
   Building2,
   Satellite,
+  Shield,
   Camera,
   Info,
   Users,
@@ -87,6 +88,13 @@ const menuItems: MenuItem[] = [
         color: "#FF6B35",
       },
 
+      {
+        label: "Stop Corruption",
+        href: "#anti-corruption",
+        icon: Shield,
+        description: "Blockchain auditing & fraud detection",
+        color: "#EF4444",
+      },
       {
         label: "Smart AI Body Camera",
         href: "#body-camera",
