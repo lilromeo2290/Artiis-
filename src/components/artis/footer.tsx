@@ -13,6 +13,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import NextImage from "next/image"
 
 const footerLinks = {
   Technologies: [
@@ -84,13 +85,23 @@ export function Footer() {
         >
           {/* Brand column */}
           <div className="lg:col-span-2">
-            <div className="flex flex-col">
-              <span className="holo-text text-xl font-bold tracking-widest leading-none">
-                ARTiS
-              </span>
-              <span className="text-[9px] font-medium tracking-wider text-white/35 leading-tight mt-0.5">
-                Automated Rapid Transit Intelligent System
-              </span>
+            <div className="flex items-center gap-2.5">
+              <div className="relative h-10 w-10 rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+                <NextImage
+                  src="/artis-logo.jpeg"
+                  alt="ARTiS"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="holo-text text-xl font-bold tracking-widest leading-none">
+                  ARTiS
+                </span>
+                <span className="text-[9px] font-medium tracking-wider text-white/35 leading-tight mt-0.5">
+                  Automated Rapid Transit Intelligent System
+                </span>
+              </div>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/40">
               Automated Rapid Transit Intelligent System. Building the

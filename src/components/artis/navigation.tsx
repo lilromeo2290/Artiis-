@@ -17,6 +17,7 @@ import {
   Image,
   ChevronRight,
 } from "lucide-react"
+import NextImage from "next/image"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -287,6 +288,15 @@ export function Navigation() {
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <a href="#home" className="group relative flex items-center gap-2.5">
+            <div className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.03] transition-all duration-300 group-hover:border-[#00E5FF]/30 group-hover:shadow-[0_0_20px_rgba(0,229,255,0.2)]">
+              <NextImage
+                src="/artis-logo.jpeg"
+                alt="ARTiS"
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
             <div className="flex flex-col">
               <motion.span
                 className="holo-text text-lg font-bold tracking-widest sm:text-xl leading-none"
@@ -408,13 +418,23 @@ export function Navigation() {
         >
           <SheetHeader>
             <SheetTitle>
-              <div className="flex flex-col">
-                <span className="holo-text text-base font-bold tracking-widest leading-none">
-                  ARTiS
-                </span>
-                <span className="text-[8px] font-medium tracking-wider text-white/35 leading-tight mt-0.5">
-                  Automated Rapid Transit Intelligent System
-                </span>
+              <div className="flex items-center gap-2.5">
+                <div className="relative h-8 w-8 rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+                  <NextImage
+                    src="/artis-logo.jpeg"
+                    alt="ARTiS"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-col">
+                  <span className="holo-text text-base font-bold tracking-widest leading-none">
+                    ARTiS
+                  </span>
+                  <span className="text-[8px] font-medium tracking-wider text-white/35 leading-tight mt-0.5">
+                    Automated Rapid Transit Intelligent System
+                  </span>
+                </div>
               </div>
             </SheetTitle>
           </SheetHeader>
