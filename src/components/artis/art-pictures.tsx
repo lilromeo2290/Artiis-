@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Train, Upload, ArrowLeft, X, CheckCircle, AlertCircle, ImagePlus, Trash2 } from "lucide-react"
+import { Train, Upload, ArrowLeft, X, CheckCircle, AlertCircle, ImagePlus, Trash2, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react"
 import NextImage from "next/image"
 
 /* ─── Data ─── */
@@ -16,14 +16,6 @@ interface GalleryImage {
 
 const ACCENT = "#00E5FF"
 const FOLDER = "art/pictures"
-
-/* ─── Aspect ratio mapping ─── */
-
-const aspectMap: Record<string, string> = {
-  tall: "aspect-[3/4]",
-  wide: "aspect-[4/3]",
-  square: "aspect-square",
-}
 
 /* ─── Animation variants ─── */
 
@@ -50,9 +42,239 @@ const cardVariants = {
   }),
 }
 
+/* ─── Lightbox / Slideshow ─── */
+
+function Lightbox({
+  images,
+  initialIndex,
+  onClose,
+}: {
+  images: GalleryImage[]
+  initialIndex: number
+  onClose: () => void
+}) {
+  const [currentIndex, setCurrentIndex] = useState(initialIndex)
+  const [direction, setDirection] = useState(0)
+
+  const goNext = useCallback(() => {
+    setDirection(1)
+    setCurrentIndex((prev) => (prev + 1) % images.length)
+  }, [images.length])
+
+  const goPrev = useCallback(() => {
+    setDirection(-1)
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)
+  }, [images.length])
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose()
+      if (e.key === "ArrowRight" || e.key === "Right") goNext()
+      if (e.key === "ArrowLeft" || e.key === "Left") goPrev()
+    }
+    window.addEventListener("keydown", handleKey)
+    document.body.style.overflow = "hidden"
+    return () => {
+      window.removeEventListener("keydown", handleKey)
+      document.body.style.overflow = ""
+    }
+  }, [onClose, goNext, goPrev])
+
+  // Touch/swipe support
+  const touchStartX = useRef(0)
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX
+  }
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const diff = touchStartX.current - e.changedTouches[0].clientX
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goNext()
+      else goPrev()
+    }
+  }
+
+  const slideVariants = {
+    enter: (dir: number) => ({
+      x: dir > 0 ? 300 : -300,
+      opacity: 0,
+      scale: 0.95,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      scale: 1,
+    },
+    exit: (dir: number) => ({
+      x: dir > 0 ? -300 : 300,
+      opacity: 0,
+      scale: 0.95,
+    }),
+  }
+
+  const currentImage = images[currentIndex]
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-[200] flex items-center justify-center"
+        style={{ background: "rgba(0,0,0,0.95)", backdropFilter: "blur(20px)" }}
+        onClick={onClose}
+      >
+        {/* Top bar */}
+        <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-6 py-4">
+          {/* Title */}
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className="flex items-center justify-center w-8 h-8 rounded-lg shrink-0"
+              style={{ background: `${ACCENT}15`, border: `1px solid ${ACCENT}25` }}
+            >
+              <Train className="w-4 h-4" style={{ color: ACCENT }} />
+            </div>
+            <span className="text-sm font-medium text-white/80 truncate">
+              {currentImage.filename.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}
+            </span>
+          </div>
+
+          {/* Counter + Close */}
+          <div className="flex items-center gap-4 shrink-0">
+            <span className="text-xs font-medium text-white/50 tabular-nums">
+              {currentIndex + 1} / {images.length}
+            </span>
+            <button
+              onClick={onClose}
+              className="flex items-center justify-center w-9 h-9 rounded-lg transition-all hover:bg-white/[0.08]"
+            >
+              <X className="w-5 h-5 text-white/70" />
+            </button>
+          </div>
+        </div>
+
+        {/* Main image area */}
+        <div
+          className="relative w-full h-full flex items-center justify-center pt-14 pb-14 px-14 sm:px-20"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Previous arrow */}
+          {images.length > 1 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                goPrev()
+              }}
+              className="absolute left-2 sm:left-4 z-30 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full transition-all hover:scale-110"
+              style={{
+                background: "rgba(255,255,255,0.08)",
+                backdropFilter: "blur(10px)",
+                border: "1px solid rgba(255,255,255,0.1)",
+              }}
+            >
+              <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-white/80" />
+            </button>
+          )}
+
+          {/* Image with slide animation */}
+          <div className="relative w-full h-full flex items-center justify-center">
+            <AnimatePresence custom={direction} mode="wait">
+              <motion.div
+                key={currentIndex}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.35, ease: [0.25, 0.4, 0.25, 1] }}
+                className="relative w-full h-full flex items-center justify-center"
+              >
+                <NextImage
+                  src={currentImage.path}
+                  alt={currentImage.filename}
+                  width={1200}
+                  height={800}
+                  className="max-w-full max-h-full object-contain rounded-lg select-none"
+                  style={{
+                    boxShadow: `0 0 60px ${ACCENT}10, 0 20px 80px rgba(0,0,0,0.6)`,
+                  }}
+                  priority
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Next arrow */}
+          {images.length > 1 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                goNext()
+              }}
+              className="absolute right-2 sm:right-4 z-30 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full transition-all hover:scale-110"
+              style={{
+                background: "rgba(255,255,255,0.08)",
+                backdropFilter: "blur(10px)",
+                border: "1px solid rgba(255,255,255,0.1)",
+              }}
+            >
+              <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-white/80" />
+            </button>
+          )}
+        </div>
+
+        {/* Bottom thumbnail strip */}
+        <div
+          className="absolute bottom-0 left-0 right-0 z-30 py-3 px-4"
+          style={{ background: "linear-gradient(to top, rgba(0,0,0,0.8), transparent)" }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-center justify-center gap-2 overflow-x-auto max-w-3xl mx-auto py-1 custom-scrollbar">
+            {images.map((img, i) => (
+              <button
+                key={img.filename}
+                onClick={() => {
+                  setDirection(i > currentIndex ? 1 : -1)
+                  setCurrentIndex(i)
+                }}
+                className="relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden transition-all duration-200"
+                style={{
+                  border: i === currentIndex ? `2px solid ${ACCENT}` : "2px solid transparent",
+                  boxShadow: i === currentIndex ? `0 0 12px ${ACCENT}40` : "none",
+                  opacity: i === currentIndex ? 1 : 0.5,
+                }}
+              >
+                <NextImage
+                  src={img.path}
+                  alt={img.filename}
+                  fill
+                  className="object-cover"
+                  sizes="56px"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </AnimatePresence>
+  )
+}
+
 /* ─── Picture Card ─── */
 
-function PictureCard({ item, index, onDelete }: { item: GalleryImage; index: number; onDelete: (filename: string) => void }) {
+function PictureCard({
+  item,
+  index,
+  onDelete,
+  onClick,
+}: {
+  item: GalleryImage
+  index: number
+  onDelete: (filename: string) => void
+  onClick: () => void
+}) {
   const [hovered, setHovered] = useState(false)
 
   return (
@@ -77,6 +299,7 @@ function PictureCard({ item, index, onDelete }: { item: GalleryImage; index: num
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onClick={onClick}
     >
       {/* Top accent line */}
       <div
@@ -88,7 +311,6 @@ function PictureCard({ item, index, onDelete }: { item: GalleryImage; index: num
 
       {/* Visual area */}
       <div className="relative aspect-[4/3] overflow-hidden">
-        {/* Real image */}
         <NextImage
           src={item.path}
           alt={item.filename}
@@ -103,6 +325,20 @@ function PictureCard({ item, index, onDelete }: { item: GalleryImage; index: num
             background: "linear-gradient(to top, #0A0A0F, transparent)",
           }}
         />
+
+        {/* Zoom icon on hover */}
+        <div className="absolute inset-0 flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+          <div
+            className="flex items-center justify-center w-12 h-12 rounded-full"
+            style={{
+              background: "rgba(0,0,0,0.5)",
+              backdropFilter: "blur(10px)",
+              border: `1px solid ${ACCENT}40`,
+            }}
+          >
+            <ZoomIn className="w-5 h-5" style={{ color: ACCENT }} />
+          </div>
+        </div>
 
         {/* Delete button */}
         <button
@@ -389,6 +625,7 @@ export function ArtPictures() {
   const [images, setImages] = useState<GalleryImage[]>([])
   const [uploadOpen, setUploadOpen] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   const fetchImages = useCallback(async () => {
     try {
@@ -495,7 +732,13 @@ export function ArtPictures() {
         {!loading && images.length > 0 && (
           <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4">
             {images.map((item, index) => (
-              <PictureCard key={item.filename} item={item} index={index} onDelete={handleDelete} />
+              <PictureCard
+                key={item.filename}
+                item={item}
+                index={index}
+                onDelete={handleDelete}
+                onClick={() => setLightboxIndex(index)}
+              />
             ))}
           </div>
         )}
@@ -543,6 +786,15 @@ export function ArtPictures() {
         onClose={() => setUploadOpen(false)}
         onUploadComplete={fetchImages}
       />
+
+      {/* Lightbox / Slideshow */}
+      {lightboxIndex !== null && images.length > 0 && (
+        <Lightbox
+          images={images}
+          initialIndex={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+        />
+      )}
     </section>
   )
 }
