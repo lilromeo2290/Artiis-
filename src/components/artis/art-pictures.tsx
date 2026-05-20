@@ -20,6 +20,9 @@ const artPictures: ArtPicture[] = [
   { id: 4, title: "ART Rail Corridor", aspect: "tall", src: "/art/pictures/art-4.jpeg" },
   { id: 5, title: "Passenger Boarding Zone", aspect: "wide", src: "/art/pictures/art-5.jpeg" },
   { id: 6, title: "AI Navigation System", aspect: "square", src: "/art/pictures/art-6.jpeg" },
+  { id: 7, title: "Night Operations View", aspect: "tall", src: "/art/pictures/art-7.jpeg" },
+  { id: 8, title: "ART Maintenance Bay", aspect: "wide", src: "/art/pictures/art-8.jpeg" },
+  { id: 9, title: "Smart Infrastructure Hub", aspect: "square", src: "/art/pictures/art-9.jpeg" },
 ]
 
 /* ─── Accent color ─── */
