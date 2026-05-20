@@ -15,8 +15,6 @@ import GlobeSection from "@/components/artis/globe-section"
 import StatsSection from "@/components/artis/stats-section"
 import Sustainability from "@/components/artis/sustainability"
 import Partners from "@/components/artis/partners"
-import Investors from "@/components/artis/investors"
-import { Careers } from "@/components/artis/careers"
 import { Contact } from "@/components/artis/contact"
 import { Footer } from "@/components/artis/footer"
 import { AIChatbot } from "@/components/artis/chatbot"
@@ -39,8 +37,6 @@ export default function Home() {
       <BodyCamera />
       <Sustainability />
       <Partners />
-      <Investors />
-      <Careers />
       <Contact />
       <Footer />
       <AIChatbot />
