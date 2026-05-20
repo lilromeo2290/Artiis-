@@ -126,20 +126,7 @@ function Lightbox({
       >
         {/* Top bar */}
         <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-6 py-4">
-          {/* Title */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div
-              className="flex items-center justify-center w-8 h-8 rounded-lg shrink-0"
-              style={{ background: `${ACCENT}15`, border: `1px solid ${ACCENT}25` }}
-            >
-              <Train className="w-4 h-4" style={{ color: ACCENT }} />
-            </div>
-            <span className="text-sm font-medium text-white/80 truncate">
-              {currentImage.filename.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}
-            </span>
-          </div>
-
-          {/* Counter + Close */}
+          {/* Close */}
           <div className="flex items-center gap-4 shrink-0">
             <span className="text-xs font-medium text-white/50 tabular-nums">
               {currentIndex + 1} / {images.length}
@@ -316,13 +303,6 @@ function PictureCard({
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
-        {/* Dark overlay for text readability */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none z-[1]"
-          style={{
-            background: "linear-gradient(to top, #0A0A0F, transparent)",
-          }}
-        />
 
         {/* Zoom icon on hover */}
         <div className="absolute inset-0 flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
@@ -338,12 +318,7 @@ function PictureCard({
           </div>
         </div>
 
-        {/* Title overlay */}
-        <div className="absolute inset-x-0 bottom-0 p-4 z-10">
-          <h3 className="text-sm font-bold text-white leading-snug truncate">
-            {item.filename.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}
-          </h3>
-        </div>
+
       </div>
     </motion.div>
   )
