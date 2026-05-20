@@ -1,8 +1,26 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import { Menu } from "lucide-react"
+import { useState, useEffect, useRef, useCallback } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import {
+  Menu,
+  ChevronDown,
+  Train,
+  Sun,
+  Recycle,
+  Building2,
+  Satellite,
+  Shield,
+  Camera,
+  Globe,
+  BarChart3,
+  Map,
+  Leaf,
+  Handshake,
+  TrendingUp,
+  Briefcase,
+  ChevronRight,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -12,19 +30,236 @@ import {
   SheetClose,
 } from "@/components/ui/sheet"
 
-const navLinks = [
-  { label: "Technologies", href: "#technologies" },
-  { label: "Products", href: "#products" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Sustainability", href: "#sustainability" },
-  { label: "Investors", href: "#investors" },
-  { label: "Careers", href: "#careers" },
-  { label: "Contact", href: "#contact" },
+/* ------------------------------------------------------------------ */
+/*  Menu Data                                                          */
+/* ------------------------------------------------------------------ */
+
+interface SubItem {
+  label: string
+  href: string
+  icon: React.ElementType
+  description: string
+  color: string
+}
+
+interface MenuItem {
+  label: string
+  href?: string
+  subItems?: SubItem[]
+}
+
+const menuItems: MenuItem[] = [
+  {
+    label: "HOME",
+    href: "#home",
+  },
+  {
+    label: "PRODUCTS",
+    subItems: [
+      {
+        label: "ART — Autonomous Rapid Transit",
+        href: "#product-art",
+        icon: Train,
+        description: "AI-driven autonomous rail transportation",
+        color: "#00E5FF",
+      },
+      {
+        label: "CSP Thermal Solar Power",
+        href: "#product-csp",
+        icon: Sun,
+        description: "Utility-scale concentrated solar energy",
+        color: "#FFB800",
+      },
+      {
+        label: "WTE Waste-to-Energy",
+        href: "#product-wte",
+        icon: Recycle,
+        description: "AI-optimized waste-to-energy infrastructure",
+        color: "#00FF88",
+      },
+      {
+        label: "RBM Building System",
+        href: "#product-rbm",
+        icon: Building2,
+        description: "Ultra-fast modular construction",
+        color: "#FF6B35",
+      },
+      {
+        label: "5G / 6G / AI / Satellite",
+        href: "#product-5g-6g-ai-satellite",
+        icon: Satellite,
+        description: "Defense-grade telecom infrastructure",
+        color: "#8B5CF6",
+      },
+      {
+        label: "Anti-Corruption Platform",
+        href: "#anti-corruption",
+        icon: Shield,
+        description: "Blockchain auditing & fraud detection",
+        color: "#EF4444",
+      },
+      {
+        label: "Smart AI Body Camera",
+        href: "#body-camera",
+        icon: Camera,
+        description: "5G streaming law enforcement camera",
+        color: "#06B6D4",
+      },
+    ],
+  },
+  {
+    label: "PAGES",
+    subItems: [
+      {
+        label: "Global Presence",
+        href: "#globe",
+        icon: Globe,
+        description: "Our worldwide operations & deployments",
+        color: "#00E5FF",
+      },
+      {
+        label: "Impact & Statistics",
+        href: "#stats",
+        icon: BarChart3,
+        description: "Key metrics and global impact data",
+        color: "#FFB800",
+      },
+      {
+        label: "Smart Cities",
+        href: "#solutions",
+        icon: Map,
+        description: "Intelligent urban infrastructure solutions",
+        color: "#8B5CF6",
+      },
+      {
+        label: "Sustainability",
+        href: "#sustainability",
+        icon: Leaf,
+        description: "Green initiatives & 2030 goals",
+        color: "#00FF88",
+      },
+      {
+        label: "Partners",
+        href: "#partners",
+        icon: Handshake,
+        description: "Global strategic partnerships",
+        color: "#06B6D4",
+      },
+      {
+        label: "Investors",
+        href: "#investors",
+        icon: TrendingUp,
+        description: "Financial performance & reports",
+        color: "#0066FF",
+      },
+      {
+        label: "Careers",
+        href: "#careers",
+        icon: Briefcase,
+        description: "Join the future of infrastructure",
+        color: "#FF6B35",
+      },
+    ],
+  },
+  {
+    label: "CONTACT US",
+    href: "#contact",
+  },
 ]
+
+/* ------------------------------------------------------------------ */
+/*  Desktop Dropdown Menu                                              */
+/* ------------------------------------------------------------------ */
+
+function DesktopDropdown({
+  items,
+  isOpen,
+}: {
+  items: SubItem[]
+  isOpen: boolean
+}) {
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: 8, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 8, scale: 0.98 }}
+          transition={{ duration: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
+          className="absolute left-1/2 top-full -translate-x-1/2 pt-3"
+        >
+          <div
+            className="relative w-[340px] rounded-xl overflow-hidden"
+            style={{
+              background: "rgba(10, 10, 20, 0.95)",
+              backdropFilter: "blur(40px)",
+              WebkitBackdropFilter: "blur(40px)",
+              border: "1px solid rgba(255, 255, 255, 0.08)",
+              boxShadow:
+                "0 0 40px rgba(0, 229, 255, 0.08), 0 20px 60px rgba(0, 0, 0, 0.6)",
+            }}
+          >
+            {/* Top accent line */}
+            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#00E5FF]/60 to-transparent" />
+
+            <div className="p-2">
+              {items.map((item, i) => {
+                const Icon = item.icon
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="group flex items-start gap-3 rounded-lg px-3 py-2.5 transition-all duration-200 hover:bg-white/[0.04]"
+                  >
+                    {/* Icon */}
+                    <div
+                      className="flex items-center justify-center w-9 h-9 rounded-lg shrink-0 mt-0.5 transition-all duration-200"
+                      style={{
+                        background: `${item.color}12`,
+                        border: `1px solid ${item.color}25`,
+                      }}
+                    >
+                      <Icon
+                        className="w-4 h-4 transition-colors duration-200"
+                        style={{ color: item.color }}
+                      />
+                    </div>
+                    {/* Text */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-sm font-medium text-white/90 group-hover:text-white transition-colors">
+                          {item.label}
+                        </span>
+                        <ChevronRight className="w-3 h-3 text-white/0 group-hover:text-[#00E5FF] transition-all duration-200 -translate-x-1 group-hover:translate-x-0" />
+                      </div>
+                      <p className="text-xs text-white/40 group-hover:text-white/60 transition-colors mt-0.5">
+                        {item.description}
+                      </p>
+                    </div>
+                  </a>
+                )
+              })}
+            </div>
+
+            {/* Bottom accent line */}
+            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#00E5FF]/20 to-transparent" />
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Navigation Component                                               */
+/* ------------------------------------------------------------------ */
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
+  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const navRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,9 +269,44 @@ export function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  // Close dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null)
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
+
+  const handleDropdownEnter = useCallback((label: string) => {
+    if (dropdownTimeoutRef.current) {
+      clearTimeout(dropdownTimeoutRef.current)
+      dropdownTimeoutRef.current = null
+    }
+    setOpenDropdown(label)
+  }, [])
+
+  const handleDropdownLeave = useCallback(() => {
+    dropdownTimeoutRef.current = setTimeout(() => {
+      setOpenDropdown(null)
+    }, 150)
+  }, [])
+
+  const handleNavClick = useCallback(
+    (item: MenuItem) => {
+      if (item.href) {
+        setOpenDropdown(null)
+      }
+    },
+    []
+  )
+
   return (
     <>
       <motion.header
+        ref={navRef}
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -48,7 +318,7 @@ export function Navigation() {
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <a href="/" className="group relative flex items-center gap-2">
+          <a href="#home" className="group relative flex items-center gap-2">
             <motion.span
               className="holo-text text-xl font-bold tracking-widest sm:text-2xl"
               animate={{
@@ -66,15 +336,71 @@ export function Navigation() {
           </a>
 
           {/* Desktop Nav Links */}
-          <div className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="relative px-3 py-2 text-sm font-medium text-white/70 transition-colors hover:text-[#00E5FF]"
+          <div className="hidden items-center lg:flex">
+            {menuItems.map((item) => (
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() =>
+                  item.subItems && handleDropdownEnter(item.label)
+                }
+                onMouseLeave={handleDropdownLeave}
               >
-                {link.label}
-              </a>
+                {item.href ? (
+                  /* Simple link (HOME, CONTACT US) */
+                  <a
+                    href={item.href}
+                    onClick={() => handleNavClick(item)}
+                    className="relative flex items-center gap-1 px-4 py-2 text-[13px] font-semibold tracking-wider text-white/70 transition-colors hover:text-[#00E5FF]"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  /* Dropdown trigger (PRODUCTS, PAGES) */
+                  <button
+                    className={`relative flex items-center gap-1 px-4 py-2 text-[13px] font-semibold tracking-wider transition-colors ${
+                      openDropdown === item.label
+                        ? "text-[#00E5FF]"
+                        : "text-white/70 hover:text-[#00E5FF]"
+                    }`}
+                    onClick={() =>
+                      setOpenDropdown(
+                        openDropdown === item.label ? null : item.label
+                      )
+                    }
+                  >
+                    {item.label}
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        openDropdown === item.label ? "rotate-180" : ""
+                      }`}
+                    />
+                    {/* Active indicator */}
+                    {openDropdown === item.label && (
+                      <motion.div
+                        layoutId="nav-indicator"
+                        className="absolute -bottom-0.5 left-4 right-4 h-[2px] bg-[#00E5FF] rounded-full"
+                        style={{
+                          boxShadow: "0 0 8px rgba(0, 229, 255, 0.5)",
+                        }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 30,
+                        }}
+                      />
+                    )}
+                  </button>
+                )}
+
+                {/* Dropdown */}
+                {item.subItems && (
+                  <DesktopDropdown
+                    items={item.subItems}
+                    isOpen={openDropdown === item.label}
+                  />
+                )}
+              </div>
             ))}
           </div>
 
@@ -105,27 +431,25 @@ export function Navigation() {
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent
           side="right"
-          className="border-l border-white/[0.06] bg-[#0A0A0F]/95 backdrop-blur-xl"
+          className="border-l border-white/[0.06] bg-[#0A0A0F]/95 backdrop-blur-xl w-[300px] sm:w-[340px]"
         >
           <SheetHeader>
             <SheetTitle className="holo-text text-lg font-bold tracking-widest">
               ARTiS
             </SheetTitle>
           </SheetHeader>
-          <div className="flex flex-col gap-1 px-4">
-            {navLinks.map((link, i) => (
-              <SheetClose asChild key={link.label}>
-                <a
-                  href={link.href}
-                  className="rounded-lg px-4 py-3 text-sm font-medium text-white/70 transition-colors hover:bg-white/[0.04] hover:text-[#00E5FF]"
-                  style={{ animationDelay: `${i * 50}ms` }}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </a>
-              </SheetClose>
+
+          <div className="flex flex-col gap-1 px-2 mt-4 max-h-[calc(100vh-140px)] overflow-y-auto">
+            {menuItems.map((item, i) => (
+              <MobileMenuItem
+                key={item.label}
+                item={item}
+                onClose={() => setMobileOpen(false)}
+                delay={i * 50}
+              />
             ))}
           </div>
+
           <div className="mt-6 px-4">
             <Button
               className="w-full rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/10 font-medium text-[#00E5FF] transition-all hover:bg-[#00E5FF]/20 hover:shadow-[0_0_25px_rgba(0,229,255,0.3)]"
@@ -137,5 +461,97 @@ export function Navigation() {
         </SheetContent>
       </Sheet>
     </>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mobile Menu Item (with accordion)                                  */
+/* ------------------------------------------------------------------ */
+
+function MobileMenuItem({
+  item,
+  onClose,
+  delay,
+}: {
+  item: MenuItem
+  onClose: () => void
+  delay: number
+}) {
+  const [expanded, setExpanded] = useState(false)
+
+  if (item.href) {
+    return (
+      <SheetClose asChild>
+        <a
+          href={item.href}
+          className="rounded-lg px-4 py-3 text-sm font-semibold tracking-wider text-white/70 transition-colors hover:bg-white/[0.04] hover:text-[#00E5FF]"
+          style={{ animationDelay: `${delay}ms` }}
+          onClick={onClose}
+        >
+          {item.label}
+        </a>
+      </SheetClose>
+    )
+  }
+
+  return (
+    <div>
+      <button
+        className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm font-semibold tracking-wider text-white/70 transition-colors hover:bg-white/[0.04] hover:text-[#00E5FF]"
+        onClick={() => setExpanded(!expanded)}
+      >
+        {item.label}
+        <ChevronDown
+          className={`w-4 h-4 transition-transform duration-200 ${
+            expanded ? "rotate-180 text-[#00E5FF]" : ""
+          }`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {expanded && item.subItems && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="pl-3 pb-1 flex flex-col gap-0.5">
+              {item.subItems.map((sub) => {
+                const Icon = sub.icon
+                return (
+                  <SheetClose asChild key={sub.label}>
+                    <a
+                      href={sub.href}
+                      className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-white/[0.04]"
+                      onClick={onClose}
+                    >
+                      <div
+                        className="flex items-center justify-center w-7 h-7 rounded-md shrink-0"
+                        style={{
+                          background: `${sub.color}15`,
+                          border: `1px solid ${sub.color}25`,
+                        }}
+                      >
+                        <Icon className="w-3.5 h-3.5" style={{ color: sub.color }} />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-xs font-medium text-white/80 block">
+                          {sub.label}
+                        </span>
+                        <span className="text-[10px] text-white/40 block">
+                          {sub.description}
+                        </span>
+                      </div>
+                    </a>
+                  </SheetClose>
+                )
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   )
 }

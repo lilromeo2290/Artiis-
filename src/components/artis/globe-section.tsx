@@ -222,7 +222,7 @@ function GlobeCanvas() {
 /* ------------------------------------------------------------------ */
 export default function GlobeSection() {
   return (
-    <section className="relative py-20 md:py-28 overflow-hidden">
+    <section id="globe" className="relative py-20 md:py-28 overflow-hidden">
       {/* Subtle grid bg */}
       <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
 

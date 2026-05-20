@@ -135,7 +135,7 @@ function StatCard({ stat, index }: { stat: StatDef; index: number }) {
 /* ------------------------------------------------------------------ */
 export default function StatsSection() {
   return (
-    <section className="relative py-20 md:py-28 overflow-hidden">
+    <section id="stats" className="relative py-20 md:py-28 overflow-hidden">
       {/* Grid background */}
       <div className="absolute inset-0 grid-bg animate-grid-flow pointer-events-none" />
 

@@ -322,6 +322,7 @@ export default function AntiCorruption() {
 
   return (
     <section
+      id="anti-corruption"
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-[#0A0A0F] py-20 md:py-28"
     >

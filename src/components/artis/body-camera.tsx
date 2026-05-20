@@ -416,6 +416,7 @@ export default function BodyCamera() {
 
   return (
     <section
+      id="body-camera"
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-[#0A0A0F] grid-bg"
     >

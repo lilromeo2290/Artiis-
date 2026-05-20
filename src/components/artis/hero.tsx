@@ -250,7 +250,7 @@ export function Hero() {
   }, [])
 
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0A0A0F]">
+    <section id="home" className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0A0A0F]">
       {/* Grid canvas background */}
       <GridCanvas />
 

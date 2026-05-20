@@ -240,7 +240,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
 export function ProductsSection() {
   return (
-    <section className="relative w-full py-20 md:py-28 lg:py-32">
+    <section id="products" className="relative w-full py-20 md:py-28 lg:py-32">
       {/* Background grid */}
       <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
 
@@ -270,7 +270,9 @@ export function ProductsSection() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6"
         >
           {products.map((product, index) => (
-            <ProductCard key={product.name} product={product} index={index} />
+            <div key={product.name} id={`product-${product.name.toLowerCase().replace(/[\s\/]+/g, '-').replace(/[^a-z0-9-]/g, '')}`}>
+              <ProductCard product={product} index={index} />
+            </div>
           ))}
         </motion.div>
       </div>

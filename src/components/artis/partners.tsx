@@ -26,7 +26,7 @@ const partnersRow2 = [
 
 export default function Partners() {
   return (
-    <section className="relative py-20 md:py-28 overflow-hidden">
+    <section id="partners" className="relative py-20 md:py-28 overflow-hidden">
       {/* Background accent */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0066FF05] to-transparent pointer-events-none" />
 

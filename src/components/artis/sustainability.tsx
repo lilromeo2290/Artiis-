@@ -60,7 +60,7 @@ const itemVariants = {
 
 export default function Sustainability() {
   return (
-    <section className="relative py-20 md:py-28 overflow-hidden">
+    <section id="sustainability" className="relative py-20 md:py-28 overflow-hidden">
       {/* Background accent */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#00FF8805] to-transparent pointer-events-none" />
 
