@@ -17,6 +17,15 @@ const rbmPictures: RbmPicture[] = [
   { id: 1, title: "RBM Modular Structure", aspect: "tall", src: "/rbm/pictures/rbm-1.jpeg" },
   { id: 2, title: "Prefabrication Workshop", aspect: "wide", src: "/rbm/pictures/rbm-2.jpeg" },
   { id: 3, title: "RBM Construction Site", aspect: "square", src: "/rbm/pictures/rbm-3.jpeg" },
+  { id: 4, title: "Modular Panel Assembly", aspect: "wide" },
+  { id: 5, title: "Smart Housing Unit", aspect: "tall" },
+  { id: 6, title: "RBM Factory Floor", aspect: "square" },
+  { id: 7, title: "Rapid Deployment Demo", aspect: "wide" },
+  { id: 8, title: "Eco Building Interior", aspect: "tall" },
+  { id: 9, title: "Disaster Recovery Shelter", aspect: "square" },
+  { id: 10, title: "RBM Steel Framework", aspect: "wide" },
+  { id: 11, title: "Modular Tower Section", aspect: "tall" },
+  { id: 12, title: "Smart Foundation System", aspect: "square" },
 ]
 
 /* ─── Accent color ─── */
