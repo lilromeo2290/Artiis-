@@ -19,6 +19,7 @@ interface Product {
   color: string
   features: string[]
   description: string
+  href: string
 }
 
 const products: Product[] = [
@@ -27,6 +28,7 @@ const products: Product[] = [
     subtitle: "Autonomous Rapid Transit",
     icon: Train,
     color: "#00E5FF",
+    href: "#product-art",
     features: [
       "AI-driven traffic optimization",
       "Smart station ecosystem",
@@ -41,6 +43,7 @@ const products: Product[] = [
     subtitle: "Thermal Solar Power",
     icon: Sun,
     color: "#FFB800",
+    href: "#product-csp",
     features: [
       "10MW to 500MW deployments",
       "Thermal storage integration",
@@ -55,6 +58,7 @@ const products: Product[] = [
     subtitle: "Waste-to-Energy Plant",
     icon: Recycle,
     color: "#00FF88",
+    href: "#product-wte",
     features: [
       "AI-powered waste management",
       "Clean energy conversion",
@@ -69,6 +73,7 @@ const products: Product[] = [
     subtitle: "Building System",
     icon: Building2,
     color: "#FF6B35",
+    href: "#product-rbm",
     features: [
       "Ultra-fast modular construction",
       "Smart prefabrication",
@@ -83,6 +88,7 @@ const products: Product[] = [
     subtitle: "Network",
     icon: Satellite,
     color: "#8B5CF6",
+    href: "#product-5g-6g-ai-satellite",
     features: [
       "AI-powered telecom",
       "Smart city connectivity",
@@ -97,6 +103,7 @@ const products: Product[] = [
     subtitle: "Systems",
     icon: Shield,
     color: "#EF4444",
+    href: "#anti-corruption",
     features: [
       "AI transparency monitoring",
       "Blockchain auditing",
@@ -111,6 +118,7 @@ const products: Product[] = [
     subtitle: "Law Enforcement",
     icon: Camera,
     color: "#06B6D4",
+    href: "#body-camera",
     features: [
       "Native 5G connectivity",
       "Real-time streaming",
@@ -150,6 +158,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
   const color = product.color
 
   return (
+    <a href={product.href} className="block">
     <motion.div
       variants={cardVariants}
       whileHover={{
@@ -157,7 +166,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         scale: 1.02,
         transition: { duration: 0.3, ease: "easeOut" },
       }}
-      className="group relative flex flex-col overflow-hidden rounded-xl"
+      className="group relative flex flex-col overflow-hidden rounded-xl cursor-pointer"
       style={{
         background: "rgba(255, 255, 255, 0.03)",
         backdropFilter: "blur(20px)",
@@ -235,6 +244,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         </ul>
       </div>
     </motion.div>
+    </a>
   )
 }
 
