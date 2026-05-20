@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTiS Project Report - Cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: 794px 1123px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 794px; height: 1123px; overflow: hidden; font-family: 'Inter', sans-serif; background: #f5f5f5; }
+
+  .cover { position: relative; width: 794px; height: 1123px; background: #f5f5f5; }
+
+  /* Layer 1 - Background */
+  .bg-layer { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(30,118,147,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,118,147,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .bg-year {
+    position: absolute; right: -10px; top: 80px;
+    font-size: 180px; font-weight: 900; color: rgba(30,118,147,0.04);
+    line-height: 1; letter-spacing: -8px;
+  }
+
+  /* Layer 2 - Structure */
+  .struct-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 15px; background: #1e7693; }
+  .accent-line {
+    position: absolute; right: 0;
+    top: 700px; width: 4px; height: 160px;
+    background: #1e7693;
+  }
+
+  /* Layer 3 - Content */
+  .content-layer { position: absolute; inset: 0; z-index: 3; padding: 0; }
+
+  .kicker {
+    position: absolute; top: 168px; left: 95px;
+    font-size: 16px; font-weight: 400; letter-spacing: 3px;
+    color: rgba(30,118,147,0.6); text-transform: uppercase;
+  }
+
+  .hero-title {
+    position: absolute; top: 240px; left: 95px;
+    font-size: 56px; font-weight: 900; line-height: 1.15;
+    color: #1e1d1b; max-width: 600px;
+  }
+
+  .summary {
+    position: absolute; top: 500px; left: 95px;
+    font-size: 17px; font-weight: 400; line-height: 1.6;
+    color: rgba(30,29,27,0.85); max-width: 400px;
+  }
+
+  .meta {
+    position: absolute; top: 720px; right: 80px;
+    text-align: right; font-size: 18px; font-weight: 400;
+    color: rgba(30,29,27,0.7); line-height: 2.0;
+  }
+
+  .footer-text {
+    position: absolute; bottom: 50px; left: 95px;
+    font-size: 14px; font-weight: 400; letter-spacing: 2px;
+    color: rgba(30,29,27,0.4); text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="cover">
+  <!-- Layer 1: Background -->
+  <div class="bg-layer">
+    <div class="bg-grid"></div>
+    <div class="bg-year">2025</div>
+  </div>
+
+  <!-- Layer 2: Structure -->
+  <div class="struct-layer">
+    <div class="top-bar"></div>
+    <div class="accent-line"></div>
+  </div>
+
+  <!-- Layer 3: Content -->
+  <div class="content-layer">
+    <div class="kicker">PROJECT DEVELOPMENT REPORT</div>
+    <div class="hero-title">ARTiS<br>Corporate<br>Website</div>
+    <div class="summary">
+      Comprehensive project report documenting the architecture, design system, and implementation of the ARTiS Automated Rapid Transit Intelligent System corporate website — a Fortune 500-grade deep-tech platform.
+    </div>
+    <div class="meta">
+      March 2025<br>
+      ARTiS Global Pte. Ltd.<br>
+      Version 1.0
+    </div>
+    <div class="footer-text">Intelligent Infrastructure for Smart Nations</div>
+  </div>
+</div>
+</body>
+</html>
