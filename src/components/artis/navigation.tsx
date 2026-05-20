@@ -14,7 +14,6 @@ import {
   Camera,
   Info,
   Users,
-  Image,
   ChevronRight,
 } from "lucide-react"
 import NextImage from "next/image"
@@ -120,13 +119,6 @@ const menuItems: MenuItem[] = [
         icon: Users,
         description: "Meet the leadership behind ARTiS",
         color: "#8B5CF6",
-      },
-      {
-        label: "Gallery",
-        href: "#gallery",
-        icon: Image,
-        description: "Visual showcase of our projects",
-        color: "#FFB800",
       },
     ],
   },
