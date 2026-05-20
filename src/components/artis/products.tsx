@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import {
   Train,
+  Sun,
   Recycle,
   Building2,
   Camera,
@@ -34,6 +35,21 @@ const products: Product[] = [
     ],
     description:
       "Next-generation autonomous rail transportation with AI-powered optimization for smart urban mobility.",
+  },
+  {
+    name: "CSP",
+    subtitle: "Thermal Solar Power",
+    icon: Sun,
+    color: "#FFB800",
+    href: "#product-csp",
+    features: [
+      "10MW to 500MW deployments",
+      "Thermal storage integration",
+      "Smart grid optimization",
+      "Utility-scale systems",
+    ],
+    description:
+      "Utility-scale concentrated solar power systems with advanced thermal storage and smart grid integration.",
   },
   {
     name: "WTE",

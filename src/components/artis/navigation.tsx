@@ -6,6 +6,7 @@ import {
   Menu,
   ChevronDown,
   Train,
+  Sun,
   Recycle,
   Building2,
   Camera,
@@ -55,6 +56,13 @@ const menuItems: MenuItem[] = [
         icon: Train,
         description: "AI-driven autonomous rail transportation",
         color: "#00E5FF",
+      },
+      {
+        label: "CSP Thermal Solar Power",
+        href: "#product-csp",
+        icon: Sun,
+        description: "Utility-scale concentrated solar energy",
+        color: "#FFB800",
       },
       {
         label: "WTE Waste-to-Energy",
