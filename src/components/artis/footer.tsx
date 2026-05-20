@@ -16,7 +16,7 @@ import { Separator } from "@/components/ui/separator"
 import NextImage from "next/image"
 
 const footerLinks = {
-  Technologies: [
+  Products: [
     "Autonomous Rapid Transit",
     "CSP Solar Power",
     "Waste-to-Energy",
