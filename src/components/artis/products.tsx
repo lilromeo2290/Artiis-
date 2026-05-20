@@ -28,7 +28,7 @@ const products: Product[] = [
     subtitle: "Autonomous Rapid Transit",
     icon: Train,
     color: "#00E5FF",
-    href: "#product-art",
+    href: "#art-pictures",
     features: [
       "AI-driven traffic optimization",
       "Smart station ecosystem",

@@ -55,7 +55,7 @@ const menuItems: MenuItem[] = [
     subItems: [
       {
         label: "ART — Autonomous Rapid Transit",
-        href: "#product-art",
+        href: "#art-pictures",
         icon: Train,
         description: "AI-driven autonomous rail transportation",
         color: "#00E5FF",
