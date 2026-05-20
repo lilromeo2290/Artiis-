@@ -278,16 +278,6 @@ export function Hero() {
           <AnimatedHeadline />
         </motion.div>
 
-        {/* Subtitle */}
-        <motion.p
-          variants={fadeUp}
-          className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/50 sm:mt-8 sm:text-base md:text-lg"
-        >
-          ARTiS delivers government-grade intelligent infrastructure spanning
-          autonomous rail, solar energy, waste-to-energy, 5G/6G satellite
-          networks, and AI-powered anti-corruption systems.
-        </motion.p>
-
         {/* CTA Buttons */}
         <motion.div
           variants={fadeUp}
