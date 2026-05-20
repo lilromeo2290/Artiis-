@@ -231,7 +231,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         </p>
 
         {/* Feature list */}
-        <ul className="flex flex-col gap-2 mt-auto">
+        <ul className="flex flex-col gap-2">
           {product.features.map((feature, i) => (
             <li key={i} className="flex items-center gap-2.5 text-sm">
               <span
@@ -242,6 +242,19 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
             </li>
           ))}
         </ul>
+
+        {/* Read More */}
+        <div className="mt-4 pt-3 border-t border-white/[0.06]">
+          <span
+            className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase transition-colors group-hover:opacity-100 opacity-60"
+            style={{ color }}
+          >
+            Read More
+            <svg className="w-3 h-3 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </span>
+        </div>
       </div>
     </motion.div>
     </a>
