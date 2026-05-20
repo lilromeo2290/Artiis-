@@ -73,7 +73,7 @@ const products: Product[] = [
     subtitle: "Building System",
     icon: Building2,
     color: "#FF6B35",
-    href: "#product-rbm",
+    href: "#rbm-pictures",
     features: [
       "Ultra-fast modular construction",
       "Smart prefabrication",

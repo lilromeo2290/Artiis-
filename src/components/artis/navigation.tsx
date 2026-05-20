@@ -76,7 +76,7 @@ const menuItems: MenuItem[] = [
       },
       {
         label: "RBM Building System",
-        href: "#product-rbm",
+        href: "#rbm-pictures",
         icon: Building2,
         description: "Ultra-fast modular construction",
         color: "#FF6B35",

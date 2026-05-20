@@ -4,6 +4,7 @@ import { Navigation } from "@/components/artis/navigation"
 import { Hero } from "@/components/artis/hero"
 import { ProductsSection } from "@/components/artis/products"
 import { ArtPictures } from "@/components/artis/art-pictures"
+import { RbmPictures } from "@/components/artis/rbm-pictures"
 import { AboutUs } from "@/components/artis/about-us"
 import { OurTeam } from "@/components/artis/our-team"
 import { Gallery } from "@/components/artis/gallery"
@@ -27,6 +28,7 @@ export default function Home() {
       <Hero />
       <ProductsSection />
       <ArtPictures />
+      <RbmPictures />
       <AboutUs />
       <OurTeam />
       <Gallery />
