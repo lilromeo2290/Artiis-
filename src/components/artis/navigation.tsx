@@ -9,6 +9,7 @@ import {
   Sun,
   Recycle,
   Building2,
+  Satellite,
   Camera,
   Info,
   Users,
@@ -70,6 +71,13 @@ const menuItems: MenuItem[] = [
         icon: Recycle,
         description: "AI-optimized waste-to-energy infrastructure",
         color: "#00FF88",
+      },
+      {
+        label: "5G / 6G / AI / Satellite",
+        href: "#product-5g-6g-ai-satellite",
+        icon: Satellite,
+        description: "Defense-grade telecom infrastructure",
+        color: "#8B5CF6",
       },
       {
         label: "RBM Building System",

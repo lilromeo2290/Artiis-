@@ -21,6 +21,7 @@ const footerLinks = {
     "Autonomous Rapid Transit",
     "CSP Solar Power",
     "Waste-to-Energy",
+    "5G/6G Networks",
     "RBM Building System",
     "AI Body Camera",
   ],

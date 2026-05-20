@@ -6,6 +6,7 @@ import {
   Sun,
   Recycle,
   Building2,
+  Satellite,
   Camera,
   type LucideIcon,
 } from "lucide-react"
@@ -65,6 +66,21 @@ const products: Product[] = [
     ],
     description:
       "AI-optimized waste-to-energy infrastructure converting urban waste into clean power and resources.",
+  },
+  {
+    name: "5G / 6G / AI / Satellite",
+    subtitle: "Network",
+    icon: Satellite,
+    color: "#8B5CF6",
+    href: "#product-5g-6g-ai-satellite",
+    features: [
+      "AI-powered telecom",
+      "Smart city connectivity",
+      "Secure satellite comms",
+      "Edge AI systems",
+    ],
+    description:
+      "Defense-grade telecommunications infrastructure with AI-powered edge computing and satellite integration.",
   },
   {
     name: "RBM",
