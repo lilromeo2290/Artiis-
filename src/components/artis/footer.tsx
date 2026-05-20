@@ -6,13 +6,13 @@ import {
   Mail,
   Phone,
   MapPin,
+  Printer,
   Linkedin,
   Twitter,
   Youtube,
   ArrowUpRight,
-  Printer,
+  Clock,
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import NextImage from "next/image"
 
@@ -44,16 +44,6 @@ const footerLinks = {
   ],
 }
 
-const contactInfo = [
-  {
-    icon: MapPin,
-    label: "14 Tottenham Road, N1 4EP",
-    value: "London, United Kingdom",
-  },
-  { icon: Phone, label: "+1 212-226-3126", value: "Call Free" },
-  { icon: Mail, label: "info@transcargo.com", value: "Mon — Sat: 9AM — 6PM" },
-]
-
 const socialLinks = [
   { icon: Linkedin, label: "LinkedIn" },
   { icon: Twitter, label: "Twitter" },
@@ -74,10 +64,10 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="grid gap-12 md:grid-cols-2 lg:grid-cols-6"
+          className="grid gap-12 md:grid-cols-2 lg:grid-cols-12"
         >
           {/* Brand column */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <div className="flex items-center gap-2.5">
               <div className="relative h-10 w-10 rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.03]">
                 <NextImage
@@ -116,7 +106,7 @@ export function Footer() {
 
           {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
+            <div key={category} className="lg:col-span-2">
               <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#00E5FF]/70">
                 {category}
               </h3>
@@ -135,44 +125,61 @@ export function Footer() {
               </ul>
             </div>
           ))}
-        </motion.div>
 
-        {/* Contact info */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-12"
-        >
-          <Separator className="bg-white/[0.06]" />
-          <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-col gap-4 sm:flex-row sm:gap-8">
-              {contactInfo.map((item) => (
-                <div key={item.label} className="flex items-start gap-2.5">
-                  <item.icon className="mt-0.5 size-4 shrink-0 text-[#00E5FF]/50" />
-                  <div>
-                    <div className="text-xs font-medium text-white/60">
-                      {item.label}
-                    </div>
-                    <div className="text-[11px] text-white/30">{item.value}</div>
-                  </div>
+          {/* Get In Touch column — right next to Investors */}
+          <div className="lg:col-span-3">
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#00E5FF]/70">
+              Get In Touch
+            </h3>
+            <div className="flex flex-col gap-4">
+              {/* Address */}
+              <div className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-[#00E5FF]/50" />
+                <div>
+                  <div className="text-sm text-white/60">14 Tottenham Road, N1 4EP</div>
+                  <div className="text-xs text-white/30">London, United Kingdom</div>
                 </div>
-              ))}
+              </div>
+
+              {/* Call Free */}
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 size-4 shrink-0 text-[#00E5FF]/50" />
+                <div>
+                  <div className="text-xs text-white/30">Call Free</div>
+                  <div className="text-sm text-white/60">+1 212-226-3126</div>
+                </div>
+              </div>
+
+              {/* Fax */}
+              <div className="flex items-start gap-2.5">
+                <Printer className="mt-0.5 size-4 shrink-0 text-[#00E5FF]/50" />
+                <div>
+                  <div className="text-xs text-white/30">Fax</div>
+                  <div className="text-sm text-white/60">+1 212-376-5575</div>
+                </div>
+              </div>
+
+              {/* Email */}
+              <div className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 size-4 shrink-0 text-[#00E5FF]/50" />
+                <div>
+                  <div className="text-sm text-white/60">info@transcargo.com</div>
+                </div>
+              </div>
+
+              {/* Hours */}
+              <div className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 size-4 shrink-0 text-[#00E5FF]/50" />
+                <div>
+                  <div className="text-sm text-white/60">Mon — Sat: 9AM — 6PM</div>
+                </div>
+              </div>
             </div>
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-fit rounded-full border-[#00E5FF]/20 text-[#00E5FF]/80 hover:bg-[#00E5FF]/10 hover:text-[#00E5FF]"
-            >
-              Contact Sales
-              <ArrowUpRight className="ml-1 size-3.5" />
-            </Button>
           </div>
         </motion.div>
 
         {/* Bottom bar */}
-        <div className="mt-8 flex flex-col items-center gap-4 border-t border-white/[0.04] pt-8 md:flex-row md:justify-between">
+        <div className="mt-12 flex flex-col items-center gap-4 border-t border-white/[0.04] pt-8 md:flex-row md:justify-between">
           <p className="text-xs text-white/25">
             © {new Date().getFullYear()} ARTiS Global Pte. Ltd. All rights
             reserved.
