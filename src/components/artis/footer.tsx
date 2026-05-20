@@ -25,14 +25,6 @@ const footerLinks = {
     "Anti-Corruption Systems",
     "AI Body Camera",
   ],
-  Solutions: [
-    "Smart Cities",
-    "Government Solutions",
-    "Defense & Security",
-    "Energy Infrastructure",
-    "Transportation",
-    "Telecommunications",
-  ],
   Company: [
     "About ARTiS",
     "Leadership",
