@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback, useSyncExternalStore } from "
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronDown, Play, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { HeroSlider } from "@/components/artis/hero-slider"
 
 const headlines = [
   "Building the Intelligent Infrastructure of the Future",
@@ -251,15 +252,8 @@ export function Hero() {
 
   return (
     <section id="home" className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0A0A0F]">
-      {/* Grid canvas background */}
-      <GridCanvas />
-
-      {/* Radial gradient overlays */}
-      <div className="pointer-events-none absolute inset-0 z-[1]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,229,255,0.06)_0%,transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,102,255,0.04)_0%,transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(0,255,209,0.03)_0%,transparent_50%)]" />
-      </div>
+      {/* Image slider background */}
+      <HeroSlider />
 
       {/* Floating holographic panels */}
       <FloatingPanels />
