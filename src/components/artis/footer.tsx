@@ -10,6 +10,7 @@ import {
   Twitter,
   Youtube,
   ArrowUpRight,
+  Printer,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -46,11 +47,11 @@ const footerLinks = {
 const contactInfo = [
   {
     icon: MapPin,
-    label: "HQ: Singapore",
-    value: "1 Raffles Place, #44-02, Tower 2",
+    label: "14 Tottenham Road, N1 4EP",
+    value: "London, United Kingdom",
   },
-  { icon: Phone, label: "+65 6100 ARTiS", value: "Global Operations Center" },
-  { icon: Mail, label: "info@artis.global", value: "General Inquiries" },
+  { icon: Phone, label: "+1 212-226-3126", value: "Call Free" },
+  { icon: Mail, label: "info@transcargo.com", value: "Mon — Sat: 9AM — 6PM" },
 ]
 
 const socialLinks = [
