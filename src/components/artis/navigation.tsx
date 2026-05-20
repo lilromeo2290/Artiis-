@@ -287,7 +287,7 @@ export function Navigation() {
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <a href="#home" className="group relative flex items-center">
+          <a href="#home" className="group relative flex items-center gap-2.5">
             <div className="relative h-11 w-11 sm:h-12 sm:w-12 rounded-xl overflow-hidden border border-white/[0.08] bg-white/[0.03] transition-all duration-300 group-hover:border-[#00E5FF]/30 group-hover:shadow-[0_0_20px_rgba(0,229,255,0.2)]">
               <NextImage
                 src="/artis-logo.jpeg"
@@ -296,6 +296,24 @@ export function Navigation() {
                 className="object-cover"
                 priority
               />
+            </div>
+            <div className="flex flex-col">
+              <motion.span
+                className="holo-text text-lg font-bold tracking-widest sm:text-xl leading-none"
+                animate={{
+                  textShadow: [
+                    "0 0 10px rgba(0,229,255,0)",
+                    "0 0 20px rgba(0,229,255,0.4)",
+                    "0 0 10px rgba(0,229,255,0)",
+                  ],
+                }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              >
+                ARTiS
+              </motion.span>
+              <span className="text-[9px] sm:text-[10px] font-medium tracking-wider text-white/35 leading-tight mt-0.5">
+                Automated Rapid Transit Intelligent System
+              </span>
             </div>
             <span className="absolute -inset-2 rounded-lg opacity-0 transition-opacity group-hover:opacity-100 glow-cyan" />
           </a>
@@ -400,13 +418,23 @@ export function Navigation() {
         >
           <SheetHeader>
             <SheetTitle>
-              <div className="relative h-10 w-10 rounded-xl overflow-hidden border border-white/[0.08] bg-white/[0.03]">
-                <NextImage
-                  src="/artis-logo.jpeg"
-                  alt="ARTiS"
-                  fill
-                  className="object-cover"
-                />
+              <div className="flex items-center gap-2.5">
+                <div className="relative h-10 w-10 rounded-xl overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+                  <NextImage
+                    src="/artis-logo.jpeg"
+                    alt="ARTiS"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-col">
+                  <span className="holo-text text-base font-bold tracking-widest leading-none">
+                    ARTiS
+                  </span>
+                  <span className="text-[8px] font-medium tracking-wider text-white/35 leading-tight mt-0.5">
+                    Automated Rapid Transit Intelligent System
+                  </span>
+                </div>
               </div>
             </SheetTitle>
           </SheetHeader>

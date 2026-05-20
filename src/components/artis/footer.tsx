@@ -85,13 +85,23 @@ export function Footer() {
         >
           {/* Brand column */}
           <div className="lg:col-span-2">
-            <div className="relative h-14 w-14 rounded-xl overflow-hidden border border-white/[0.08] bg-white/[0.03]">
-              <Image
-                src="/artis-logo.jpeg"
-                alt="ARTiS"
-                fill
-                className="object-cover"
-              />
+            <div className="flex items-center gap-2.5">
+              <div className="relative h-12 w-12 rounded-xl overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+                <Image
+                  src="/artis-logo.jpeg"
+                  alt="ARTiS"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="holo-text text-xl font-bold tracking-widest leading-none">
+                  ARTiS
+                </span>
+                <span className="text-[9px] font-medium tracking-wider text-white/35 leading-tight mt-0.5">
+                  Automated Rapid Transit Intelligent System
+                </span>
+              </div>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/40">
               Automated Rapid Transit Intelligent System. Building the
