@@ -5,9 +5,6 @@ import {
   Crown,
   Cpu,
   Leaf,
-  TrendingUp,
-  Shield,
-  Globe,
   ArrowRight,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -37,30 +34,7 @@ const teamMembers = [
     bio: "UN Climate Advisor. Leading ARTiS's net-zero 2030 initiative across all deployments.",
     icon: Leaf,
   },
-  {
-    name: "Raj Patel",
-    role: "Chief Financial Officer",
-    dept: "Finance",
-    color: "#FFB800",
-    bio: "Former Goldman Sachs MD. Oversaw $50B+ in infrastructure investment globally.",
-    icon: TrendingUp,
-  },
-  {
-    name: "Sarah Kim",
-    role: "VP of Defense & Security",
-    dept: "Security",
-    color: "#EF4444",
-    bio: "Ex-NSA cybersecurity director. Architect of ARTiS Anti-Corruption platform.",
-    icon: Shield,
-  },
-  {
-    name: "Michael Torres",
-    role: "VP of Global Operations",
-    dept: "Operations",
-    color: "#8B5CF6",
-    bio: "Built operations in 45+ countries. Former Siemens Smart Infrastructure lead.",
-    icon: Globe,
-  },
+
 ]
 
 function getInitials(name: string): string {

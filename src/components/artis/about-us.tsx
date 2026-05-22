@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Calendar, Globe, Users, Map, Quote } from 'lucide-react';
+import { Calendar, Globe, Users, Map, Quote, Heart, Shield, Lightbulb, Target, Rocket } from 'lucide-react';
 
 /* ------------------------------------------------------------------ */
 /*  Animation variants                                                  */
@@ -118,7 +118,7 @@ export function AboutUs() {
             About ARTiS
           </h2>
           <p className="text-base sm:text-lg text-artis-silver/70 max-w-2xl mx-auto">
-            Engineering Tomorrow&apos;s Intelligent Infrastructure
+            Ghana&apos;s Engine of Tomorrow
           </p>
         </motion.div>
 
@@ -130,87 +130,23 @@ export function AboutUs() {
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          ARTiS — Automated Rapid Transit Intelligent System — is a global deep-tech
-          company pioneering the convergence of artificial intelligence, sustainable
-          energy, and secure communications to build the infrastructure that nations
-          need to thrive in the 21st century and beyond.
+          ARTiS — Automated Rapid Transit Intelligent System — is a multi-sector
+          infrastructure and technology conglomerate engineered to transform Ghana
+          and the African continent. We do not merely build infrastructure. We build destiny.
         </motion.p>
 
-        {/* ── 2-column layout: story + metrics ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-16 mb-16 md:mb-20">
-          {/* LEFT: Company story */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="space-y-5"
-          >
-            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
-              ARTiS was founded in 2018 with a singular conviction: the world&apos;s most
-              critical infrastructure — transportation, energy, and communications —
-              deserved to be intelligent, not just functional. From a small team of
-              engineers and visionaries in Southeast Asia, we set out to prove that
-              AI-driven systems could be transparent, secure, and deeply human-centric.
-            </p>
-
-            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
-              Our founding vision was rooted in a stark observation: billions of people
-              rely on infrastructure that is aging, opaque, and vulnerable to corruption.
-              We believed that technology — when designed with integrity — could rewrite
-              that narrative. What began as an autonomous transit pilot in a single city
-              has grown into a multi-domain platform trusted by governments across four
-              continents.
-            </p>
-
-            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
-              Today, ARTiS operates at the intersection of AI-driven transportation,
-              renewable energy generation, waste-to-energy conversion, 5G/6G and
-              satellite communications, and anti-corruption intelligence. Our platforms
-              don&apos;t just move people or power cities — they restore public trust in
-              the systems that govern daily life.
-            </p>
-
-            {/* Accent quote block */}
-            <motion.blockquote
-              className="relative glass glow-cyan rounded-lg p-5 border-l-2 border-artis-cyan/40"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <Quote className="w-5 h-5 text-artis-cyan/40 mb-2" />
-              <p className="text-sm sm:text-base text-white/70 italic leading-relaxed">
-                &ldquo;We don&apos;t just build infrastructure — we build trust between
-                governments and the people they serve. Technology without transparency
-                is just another wall.&rdquo;
-              </p>
-              <footer className="mt-3 text-xs text-artis-cyan/60 font-medium tracking-wide uppercase">
-                ARTiS Founding Manifesto, 2018
-              </footer>
-            </motion.blockquote>
-
-            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
-              Our commitment to sustainability is non-negotiable. Every ARTiS project
-              integrates renewable energy, circular economy principles, and carbon-negative
-              operations. We believe the next generation of infrastructure must not only
-              serve humanity — it must heal the planet.
-            </p>
-          </motion.div>
-
-          {/* RIGHT: Metric cards 2x2 grid */}
-          <motion.div
-            className="grid grid-cols-2 gap-4 md:gap-5 content-start"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-          >
-            {METRICS.map((metric, i) => (
-              <MetricCard key={metric.label} metric={metric} index={i} />
-            ))}
-          </motion.div>
-        </div>
+        {/* ── Metric cards ── */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 mb-16 md:mb-20"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-60px' }}
+        >
+          {METRICS.map((metric, i) => (
+            <MetricCard key={metric.label} metric={metric} index={i} />
+          ))}
+        </motion.div>
 
         {/* ── Gradient divider ── */}
         <motion.div
@@ -224,72 +160,190 @@ export function AboutUs() {
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-artis-cyan/50 shadow-[0_0_10px_rgba(0,229,255,0.4)]" />
         </motion.div>
 
-        {/* ── Vision & Mission ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {/* Vision card */}
-          <motion.div
-            className="glass glow-cyan rounded-xl p-6 md:p-8 relative overflow-hidden group"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-          >
-            {/* Top shimmer */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-artis-cyan/40 to-transparent" />
+        {/* ════════════════════════════════════════════════════════════════ */}
+        {/*  OUR COMMITMENT                                                    */}
+        {/* ════════════════════════════════════════════════════════════════ */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          className="mb-16 md:mb-20"
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <div className="flex items-center justify-center w-10 h-10 rounded-lg" style={{ backgroundColor: '#00E5FF15', border: '1px solid #00E5FF30' }}>
+              <Heart className="w-5 h-5" style={{ color: '#00E5FF' }} />
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold holo-text">Our Commitment</h3>
+          </div>
 
-            {/* Corner glow */}
-            <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-artis-cyan/5 blur-3xl pointer-events-none group-hover:bg-artis-cyan/10 transition-colors duration-700" />
-
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 mb-4">
-                <div className="w-1.5 h-1.5 rounded-full bg-artis-cyan animate-pulse" />
-                <span className="text-xs font-semibold tracking-[0.2em] uppercase text-artis-cyan/80">
-                  Vision
-                </span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white/90 mb-3">
-                Our Vision
-              </h3>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            {/* Left: Two Million Reasons */}
+            <div className="space-y-5">
+              <h4 className="text-xl sm:text-2xl font-bold text-white/90">
+                Two Million Reasons
+              </h4>
               <p className="text-sm sm:text-base text-white/60 leading-relaxed">
-                To be the world&apos;s most trusted intelligent infrastructure company,
-                connecting nations through technology that is transparent, sustainable,
-                and transformative.
+                Every project ARTiS undertakes is designed with one overriding purpose beyond profit: the economic empowerment of Ghana&apos;s people. Across our eight divisions, we are committed to creating two million new jobs — skilled positions, technical roles, entrepreneurial opportunities — for Ghanaians at every level of education and experience.
+              </p>
+              <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+                This is not a corporate promise made to collect applause. It is an engineering objective based on how we plan, finance, and execute every single project. From the train technician to the solar plant operator, from the robotic farming supervisor to the waste management entrepreneur — we are building an economy, not just infrastructure.
               </p>
             </div>
-          </motion.div>
 
-          {/* Mission card */}
-          <motion.div
-            className="glass glow-cyan rounded-xl p-6 md:p-8 relative overflow-hidden group"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-          >
-            {/* Top shimmer */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-artis-neon/40 to-transparent" />
+            {/* Right: Quote */}
+            <div className="flex items-center">
+              <motion.blockquote
+                className="relative glass glow-cyan rounded-lg p-6 md:p-8 border-l-2 border-artis-cyan/40 w-full"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                <Quote className="w-6 h-6 text-artis-cyan/40 mb-3" />
+                <p className="text-sm sm:text-base text-white/70 italic leading-relaxed">
+                  &ldquo;Ghana has everything it needs to become a world-class nation. What it needs now is the system to unlock it. That is what ARTiS was built to provide.&rdquo;
+                </p>
+              </motion.blockquote>
+            </div>
+          </div>
+        </motion.div>
 
-            {/* Corner glow */}
-            <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-artis-neon/5 blur-3xl pointer-events-none group-hover:bg-artis-neon/10 transition-colors duration-700" />
+        {/* ── Gradient divider ── */}
+        <motion.div
+          className="relative h-px mb-16 md:mb-20"
+          initial={{ opacity: 0, scaleX: 0.5 }}
+          whileInView={{ opacity: 1, scaleX: 1 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-artis-cyan/30 to-transparent" />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-artis-cyan/50 shadow-[0_0_10px_rgba(0,229,255,0.4)]" />
+        </motion.div>
 
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 mb-4">
-                <div className="w-1.5 h-1.5 rounded-full bg-artis-neon animate-pulse" />
-                <span className="text-xs font-semibold tracking-[0.2em] uppercase text-artis-neon/80">
-                  Mission
-                </span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white/90 mb-3">
-                Our Mission
-              </h3>
+        {/* ════════════════════════════════════════════════════════════════ */}
+        {/*  OUR MISSION                                                       */}
+        {/* ════════════════════════════════════════════════════════════════ */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          className="mb-16 md:mb-20"
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <div className="flex items-center justify-center w-10 h-10 rounded-lg" style={{ backgroundColor: '#00FFD115', border: '1px solid #00FFD130' }}>
+              <Rocket className="w-5 h-5" style={{ color: '#00FFD1' }} />
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold holo-text">Our Mission</h3>
+          </div>
+
+          <div className="max-w-4xl space-y-5">
+            <h4 className="text-xl sm:text-2xl font-bold text-white/90">
+              Engineering a Nation&apos;s Transformation
+            </h4>
+            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+              At ARTiS, we believe that true development is not a single act — it is a system. A system of clean energy, smart mobility, honest governance, sustainable agriculture, and dignified waste management working in concert.
+            </p>
+            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+              We are Ghanaian-driven, globally informed, and relentlessly committed to delivering world-class solutions that uplift communities, create lasting employment, and forge a prosperous future for every citizen. Our work spans the urban and the rural, the industrial and the residential, the present and the next generation.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* ── Gradient divider ── */}
+        <motion.div
+          className="relative h-px mb-16 md:mb-20"
+          initial={{ opacity: 0, scaleX: 0.5 }}
+          whileInView={{ opacity: 1, scaleX: 1 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-artis-cyan/30 to-transparent" />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-artis-cyan/50 shadow-[0_0_10px_rgba(0,229,255,0.4)]" />
+        </motion.div>
+
+        {/* ════════════════════════════════════════════════════════════════ */}
+        {/*  OUR VALUES                                                        */}
+        {/* ════════════════════════════════════════════════════════════════ */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          className="mb-16 md:mb-20"
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <div className="flex items-center justify-center w-10 h-10 rounded-lg" style={{ backgroundColor: '#EF444415', border: '1px solid #EF444430' }}>
+              <Shield className="w-5 h-5" style={{ color: '#EF4444' }} />
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold holo-text">Our Values</h3>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            {/* Left: Built on Integrity */}
+            <div className="space-y-5">
+              <h4 className="text-xl sm:text-2xl font-bold text-white/90">
+                Built on Integrity
+              </h4>
               <p className="text-sm sm:text-base text-white/60 leading-relaxed">
-                We engineer AI-driven transportation, renewable energy, secure
-                communications, and anti-corruption platforms that empower governments
-                and citizens alike — building smart nations from the ground up.
+                At ARTiS, we do not see accountability as a constraint — we see it as a competitive advantage. We hold ourselves to the highest standards of transparency, ethics, and governance. We bring that same standard to the systems and institutions we serve.
+              </p>
+              <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+                Our anti-corruption systems are not a side project. They are a statement about the kind of Ghana we are working to build — one where public trust is earned, not assumed, and where every citizen can have confidence that systems work in their favour.
               </p>
             </div>
-          </motion.div>
-        </div>
+
+            {/* Right: Innovation. Accountability. Nation-Building. */}
+            <div className="space-y-5">
+              <h4 className="text-xl sm:text-2xl font-bold text-white/90">
+                Innovation. Accountability. Nation-Building.
+              </h4>
+              <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+                ARTiS bring together the brightest engineering minds, bold investors, and passionate nation-builders under one unified mission: to make Ghana a model of African excellence — prosperous, sustainable, just, and unstoppable.
+              </p>
+              <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+                We are not waiting for the future to arrive. We are building one rail line, one solar plant, one clean street, one honest institution at a time.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* ── Gradient divider ── */}
+        <motion.div
+          className="relative h-px mb-16 md:mb-20"
+          initial={{ opacity: 0, scaleX: 0.5 }}
+          whileInView={{ opacity: 1, scaleX: 1 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-artis-cyan/30 to-transparent" />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-artis-cyan/50 shadow-[0_0_10px_rgba(0,229,255,0.4)]" />
+        </motion.div>
+
+        {/* ════════════════════════════════════════════════════════════════ */}
+        {/*  CLOSING TAGLINE                                                   */}
+        {/* ════════════════════════════════════════════════════════════════ */}
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+        >
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <div className="w-1.5 h-1.5 rounded-full bg-artis-cyan animate-pulse" />
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-artis-cyan/80">
+              Our Promise
+            </span>
+          </div>
+          <p className="text-lg sm:text-xl md:text-2xl font-bold text-white/80 leading-relaxed max-w-3xl mx-auto">
+            ARTiS. Automated. Rapid. Intelligent.
+          </p>
+          <p className="text-base sm:text-lg md:text-xl font-semibold holo-text mt-2">
+            Ghana&apos;s Engine of Tomorrow.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

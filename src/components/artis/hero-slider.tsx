@@ -103,10 +103,10 @@ export function HeroSlider() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 bg-[#0A0A0F]/55 z-[1]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] via-transparent to-[#0A0A0F]/40 z-[1]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0F]/60 via-transparent to-[#0A0A0F]/60 z-[1]" />
+      {/* Subtle overlay for text readability */}
+      <div className="absolute inset-0 bg-[#0A0A0F]/20 z-[1]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]/70 via-transparent to-transparent z-[1]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0F]/25 via-transparent to-[#0A0A0F]/25 z-[1]" />
 
       {/* Previous / Next arrows */}
       <button

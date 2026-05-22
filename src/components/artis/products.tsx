@@ -14,6 +14,8 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
+import { usePageStore } from "@/store/page-store"
+
 interface Product {
   name: string
   subtitle: string
@@ -22,6 +24,8 @@ interface Product {
   features: string[]
   description: string
   href: string
+  showDetails?: boolean
+  page?: string
 }
 
 const products: Product[] = [
@@ -38,11 +42,13 @@ const products: Product[] = [
       "Autonomous rail systems",
     ],
     description:
-      "Next-generation autonomous train transit with AI-powered optimization for smart urban mobility.",
+      "The future of mass mobility is here. Our Autonomous Rapid Train (ART) system delivers intelligent, driverless rail transit engineered for Ghana's growing urban corridors — cutting commute times, reducing road congestion, and connecting communities that have waited too long.",
+    showDetails: false,
+    page: "art",
   },
   {
     name: "5G / 6G / AI / Satellite",
-    subtitle: "Network",
+    subtitle: "Mobile & Satellite Network",
     icon: Satellite,
     color: "#8B5CF6",
     href: "#product-5g-6g-ai-satellite",
@@ -53,11 +59,13 @@ const products: Product[] = [
       "Edge AI systems",
     ],
     description:
-      "Defense-grade 5G, 6G, AI and satellite network infrastructure with AI-powered edge computing and satellite integration.",
+      "Connectivity is opportunity. ARTiS deploys advanced mobile and satellite network infrastructure to bridge Ghana's digital divide — bringing high-speed communication to urban centers and remote regions alike, powering commerce, education, and healthcare at scale.",
+    showDetails: false,
+    page: "5g-6g-ai-satellite",
   },
   {
     name: "RBM Building System",
-    subtitle: "The World's Fastest Building System",
+    subtitle: "Commercial & Residential Construction",
     icon: Building2,
     color: "#FF6B35",
     href: "#rbm-pictures",
@@ -68,7 +76,9 @@ const products: Product[] = [
       "Scalable housing",
     ],
     description:
-      "The world's fastest building system — revolutionary modular construction for rapid deployment of smart infrastructure and housing.",
+      "We design and build spaces where life happens — from smart commercial complexes and retail hubs to quality residential housing. ARTiS construction projects are built to international standards, creating not just structures, but sustainable communities.",
+    showDetails: false,
+    page: "rbm",
   },
   {
     name: "CSP Solar Power / Thermal Solar Power",
@@ -84,6 +94,8 @@ const products: Product[] = [
     ],
     description:
       "CSP Solar Power / Thermal Solar Power from 10 Megawatt to 500 Megawatt with advanced thermal storage and smart grid integration.",
+    showDetails: false,
+    page: "csp",
   },
   {
     name: "Waste-to-Energy Plant",
@@ -99,6 +111,8 @@ const products: Product[] = [
     ],
     description:
       "AI-optimized Waste-to-Energy Plant (W-T-E) infrastructure converting urban waste into clean power and resources.",
+    showDetails: false,
+    page: "wte",
   },
   {
     name: "Stop Corruption",
@@ -114,6 +128,7 @@ const products: Product[] = [
     ],
     description:
       "Stop Corruption — AI-driven anti-corruption platform with blockchain integrity verification and real-time fraud detection.",
+    showDetails: false,
   },
   {
     name: "Waste Management",
@@ -129,6 +144,8 @@ const products: Product[] = [
     ],
     description:
       "Waste Management — trash and garbage removal for cities, towns, industrial and residential areas with AI-optimized collection routes.",
+    showDetails: false,
+    page: "waste-management",
   },
   {
     name: "Agriculture",
@@ -144,6 +161,8 @@ const products: Product[] = [
     ],
     description:
       "AI-powered smart agriculture solutions for precision farming, crop monitoring, and sustainable yield optimization.",
+    showDetails: false,
+    page: "agriculture",
   },
   {
     name: "Stop Corruption Body Cam",
@@ -159,6 +178,8 @@ const products: Product[] = [
     ],
     description:
       "Stop Corruption Body Cam with 5G & AI Integration for real-time evidence capture, secure streaming, and blockchain-verified chain of custody.",
+    showDetails: false,
+    page: "body-camera",
   },
 ]
 
@@ -188,9 +209,17 @@ const cardVariants = {
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const Icon = product.icon
   const color = product.color
+  const setActivePage = usePageStore((s) => s.setActivePage)
+
+  const handleClick = (e: React.MouseEvent) => {
+    if (product.page) {
+      e.preventDefault()
+      setActivePage(product.page as Parameters<typeof setActivePage>[0])
+    }
+  }
 
   return (
-    <a href={product.href} className="block">
+    <a href={product.href} onClick={handleClick} className="block">
     <motion.div
       variants={cardVariants}
       whileHover={{
@@ -257,23 +286,26 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           <p className="text-sm text-white/50 mt-0.5">{product.subtitle}</p>
         </div>
 
-        {/* Description */}
-        <p className="text-sm text-white/60 leading-relaxed">
-          {product.description}
-        </p>
+        {/* Description & features (only when showDetails is true) */}
+        {product.showDetails !== false && (
+          <>
+            <p className="text-sm text-white/60 leading-relaxed">
+              {product.description}
+            </p>
 
-        {/* Feature list */}
-        <ul className="flex flex-col gap-2">
-          {product.features.map((feature, i) => (
-            <li key={i} className="flex items-center gap-2.5 text-sm">
-              <span
-                className="w-1.5 h-1.5 rounded-full shrink-0"
-                style={{ background: color, boxShadow: `0 0 6px ${color}60` }}
-              />
-              <span className="text-white/70">{feature}</span>
-            </li>
-          ))}
-        </ul>
+            <ul className="flex flex-col gap-2">
+              {product.features.map((feature, i) => (
+                <li key={i} className="flex items-center gap-2.5 text-sm">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    style={{ background: color, boxShadow: `0 0 6px ${color}60` }}
+                  />
+                  <span className="text-white/70">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         {/* Read More */}
         <div className="mt-4 pt-3 border-t border-white/[0.06]">
@@ -309,11 +341,8 @@ export function ProductsSection() {
           className="flex flex-col items-center text-center mb-16 md:mb-20"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight holo-text">
-            Our Products
+            What We Do
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-white/50 max-w-2xl">
-            Powering the Future of Intelligent Infrastructure
-          </p>
         </motion.div>
 
         {/* Products grid */}

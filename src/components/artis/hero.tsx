@@ -175,7 +175,7 @@ export function Hero() {
         <motion.div variants={fadeUp} className="mb-6 sm:mb-8">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/20 bg-[#00E5FF]/5 px-4 py-1.5 text-xs font-medium tracking-wide text-[#00E5FF] sm:text-sm">
             <span className="inline-block size-1.5 rounded-full bg-[#00E5FF] animate-pulse" />
-            Intelligent Infrastructure Pioneer
+            Ghana&apos;s Engine of Tomorrow
           </span>
         </motion.div>
 

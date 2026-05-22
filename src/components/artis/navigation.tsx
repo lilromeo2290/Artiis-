@@ -19,6 +19,7 @@ import {
   ChevronRight,
 } from "lucide-react"
 import NextImage from "next/image"
+import { usePageStore } from "@/store/page-store"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -34,7 +35,8 @@ import {
 
 interface SubItem {
   label: string
-  href: string
+  href?: string
+  page?: string
   icon: React.ElementType
   description: string
   color: string
@@ -52,39 +54,39 @@ const menuItems: MenuItem[] = [
     href: "#home",
   },
   {
-    label: "PRODUCTS",
+    label: "WHAT WE DO",
     subItems: [
       {
         label: "ART — Autonomous Train Transit",
-        href: "#art-pictures",
+        page: "art",
         icon: Train,
-        description: "AI-driven autonomous train transportation",
+        description: "The future of mass mobility is here",
         color: "#00E5FF",
       },
       {
         label: "5G / 6G / AI / Satellite Network",
-        href: "#product-5g-6g-ai-satellite",
+        page: "5g-6g-ai-satellite",
         icon: Satellite,
-        description: "Defense-grade telecom infrastructure",
+        description: "Mobile & Satellite Network",
         color: "#8B5CF6",
       },
       {
         label: "RBM Building System",
-        href: "#rbm-pictures",
+        page: "rbm",
         icon: Building2,
-        description: "The world's fastest building system",
+        description: "Commercial & Residential Construction",
         color: "#FF6B35",
       },
       {
         label: "CSP Solar Power / Thermal Solar Power",
-        href: "#product-csp",
+        page: "csp",
         icon: Sun,
         description: "From 10 Megawatt to 500 Megawatt",
         color: "#FFB800",
       },
       {
         label: "Waste-to-Energy Plant (W-T-E)",
-        href: "#product-wte",
+        page: "wte",
         icon: Recycle,
         description: "AI-optimized waste-to-energy infrastructure",
         color: "#00FF88",
@@ -98,21 +100,21 @@ const menuItems: MenuItem[] = [
       },
       {
         label: "Waste Management",
-        href: "#product-waste-management",
+        page: "waste-management",
         icon: Trash2,
         description: "Trash / Garbage Removal for Cities & Towns",
         color: "#22C55E",
       },
       {
         label: "Agriculture",
-        href: "#product-agriculture",
+        page: "agriculture",
         icon: Sprout,
         description: "Smart farming & precision agriculture",
         color: "#84CC16",
       },
       {
         label: "Stop Corruption Body Cam",
-        href: "#body-camera",
+        page: "body-camera",
         icon: Camera,
         description: "Body Cam with 5G & AI Integration",
         color: "#06B6D4",
@@ -155,6 +157,8 @@ function DesktopDropdown({
   items: SubItem[]
   isOpen: boolean
 }) {
+  const setActivePage = usePageStore((s) => s.setActivePage)
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -185,7 +189,13 @@ function DesktopDropdown({
                 return (
                   <a
                     key={item.label}
-                    href={item.href}
+                    href={item.href || "#"}
+                    onClick={(e) => {
+                      if (item.page) {
+                        e.preventDefault()
+                        setActivePage(item.page as Parameters<typeof setActivePage>[0])
+                      }
+                    }}
                     className="group flex items-start gap-3 rounded-lg px-3 py-2.5 transition-all duration-200 hover:bg-white/[0.04]"
                   >
                     {/* Icon */}
@@ -237,6 +247,7 @@ export function Navigation() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const navRef = useRef<HTMLElement>(null)
+  const setActivePage = usePageStore((s) => s.setActivePage)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -280,6 +291,14 @@ export function Navigation() {
     []
   )
 
+  const handlePageNav = useCallback(
+    (page: string) => {
+      setActivePage(page as Parameters<typeof setActivePage>[0])
+      setOpenDropdown(null)
+    },
+    [setActivePage]
+  )
+
   return (
     <>
       <motion.header
@@ -295,7 +314,7 @@ export function Navigation() {
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <a href="#home" className="group relative flex items-center gap-2.5">
+          <a href="#home" onClick={(e) => { e.preventDefault(); usePageStore.getState().goHome() }} className="group relative flex items-center gap-2.5">
             <div className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.03] transition-all duration-300 group-hover:border-[#00E5FF]/30 group-hover:shadow-[0_0_20px_rgba(0,229,255,0.2)]">
               <NextImage
                 src="/artis-logo.jpeg"
@@ -341,7 +360,13 @@ export function Navigation() {
                   /* Simple link (HOME, CONTACT US) */
                   <a
                     href={item.href}
-                    onClick={() => handleNavClick(item)}
+                    onClick={(e) => {
+                      if (item.href === "#home") {
+                        e.preventDefault()
+                        usePageStore.getState().goHome()
+                      }
+                      handleNavClick(item)
+                    }}
                     className="relative flex items-center gap-1 px-4 py-2 text-[13px] font-semibold tracking-wider text-white/70 transition-colors hover:text-[#00E5FF]"
                   >
                     {item.label}
@@ -470,6 +495,7 @@ function MobileMenuItem({
   delay: number
 }) {
   const [expanded, setExpanded] = useState(false)
+  const setActivePage = usePageStore((s) => s.setActivePage)
 
   if (item.href) {
     return (
@@ -478,7 +504,13 @@ function MobileMenuItem({
           href={item.href}
           className="rounded-lg px-4 py-3 text-sm font-semibold tracking-wider text-white/70 transition-colors hover:bg-white/[0.04] hover:text-[#00E5FF]"
           style={{ animationDelay: `${delay}ms` }}
-          onClick={onClose}
+          onClick={(e) => {
+            if (item.href === "#home") {
+              e.preventDefault()
+              usePageStore.getState().goHome()
+            }
+            onClose()
+          }}
         >
           {item.label}
         </a>
@@ -515,9 +547,15 @@ function MobileMenuItem({
                 return (
                   <SheetClose asChild key={sub.label}>
                     <a
-                      href={sub.href}
+                      href={sub.href || "#"}
                       className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-white/[0.04]"
-                      onClick={onClose}
+                      onClick={(e) => {
+                        if (sub.page) {
+                          e.preventDefault()
+                          setActivePage(sub.page as Parameters<typeof setActivePage>[0])
+                        }
+                        onClose()
+                      }}
                     >
                       <div
                         className="flex items-center justify-center w-7 h-7 rounded-md shrink-0"
