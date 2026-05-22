@@ -9,7 +9,6 @@ import { AboutUs } from "@/components/artis/about-us"
 import { OurTeam } from "@/components/artis/our-team"
 import BodyCamera from "@/components/artis/body-camera"
 import Sustainability from "@/components/artis/sustainability"
-import Partners from "@/components/artis/partners"
 import { Contact } from "@/components/artis/contact"
 import { Footer } from "@/components/artis/footer"
 import { AIChatbot } from "@/components/artis/chatbot"
@@ -26,7 +25,6 @@ export default function Home() {
       <OurTeam />
       <BodyCamera />
       <Sustainability />
-      <Partners />
       <Contact />
       <Footer />
       <AIChatbot />
