@@ -102,97 +102,6 @@ function GridCanvas() {
   )
 }
 
-/* ─── floating holographic panels ─── */
-function FloatingPanels() {
-  return (
-    <>
-      {/* Top-right panel */}
-      <motion.div
-        initial={{ opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1.4, delay: 1.2, ease: "easeOut" }}
-        className="pointer-events-none absolute right-8 top-28 hidden holo-gradient glass rounded-lg p-4 xl:block"
-        style={{ width: 220 }}
-      >
-        <div className="mb-2 text-[10px] font-medium uppercase tracking-widest text-[#00E5FF]/60">
-          Network Status
-        </div>
-        <div className="space-y-2">
-          <div className="h-1 w-full overflow-hidden rounded-full bg-white/5">
-            <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-[#00E5FF] to-[#00FFD1]"
-              initial={{ width: "0%" }}
-              animate={{ width: "87%" }}
-              transition={{ duration: 2, delay: 1.8, ease: "easeOut" }}
-            />
-          </div>
-          <div className="flex justify-between text-[10px] text-white/40">
-            <span>Uptime</span>
-            <span className="text-[#00E5FF]">99.97%</span>
-          </div>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          {["5G Active", "6G R&D", "Sat-Link"].map((item, i) => (
-            <div key={item} className="flex items-center gap-2 text-[10px] text-white/50">
-              <span className="inline-block size-1.5 rounded-full bg-[#00E5FF]" style={{ opacity: 1 - i * 0.25 }} />
-              {item}
-            </div>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* Bottom-left panel */}
-      <motion.div
-        initial={{ opacity: 0, x: -40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1.4, delay: 1.6, ease: "easeOut" }}
-        className="pointer-events-none absolute bottom-36 left-8 hidden holo-gradient glass rounded-lg p-4 xl:block"
-        style={{ width: 240 }}
-      >
-        <div className="mb-2 text-[10px] font-medium uppercase tracking-widest text-[#00E5FF]/60">
-          Energy Output
-        </div>
-        <div className="flex items-end gap-1 h-10">
-          {[40, 65, 50, 80, 70, 90, 55, 75, 85, 60, 95, 70].map((h, i) => (
-            <motion.div
-              key={i}
-              className="flex-1 rounded-sm bg-gradient-to-t from-[#00E5FF]/60 to-[#00FFD1]/30"
-              initial={{ height: 0 }}
-              animate={{ height: `${h}%` }}
-              transition={{ duration: 0.8, delay: 2 + i * 0.06, ease: "easeOut" }}
-            />
-          ))}
-        </div>
-        <div className="mt-2 flex justify-between text-[10px] text-white/40">
-          <span>Solar + W2E</span>
-          <span className="text-[#00FFD1]">2.4 GW</span>
-        </div>
-      </motion.div>
-
-      {/* Mid-right data panel */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, delay: 2, ease: "easeOut" }}
-        className="pointer-events-none absolute right-8 bottom-48 hidden holo-gradient glass rounded-lg p-4 xl:block"
-        style={{ width: 200 }}
-      >
-        <div className="mb-2 text-[10px] font-medium uppercase tracking-widest text-[#00E5FF]/60">
-          Anti-Corruption AI
-        </div>
-        <div className="text-2xl font-bold text-white/90">
-          12,847
-        </div>
-        <div className="text-[10px] text-white/40">Anomalies detected</div>
-        <div className="mt-2 flex items-center gap-1 text-[10px] text-[#00FFD1]">
-          <span className="inline-block size-1.5 rounded-full bg-[#00FFD1] animate-pulse" />
-          Live monitoring
-        </div>
-      </motion.div>
-    </>
-  )
-}
-
 /* ─── headline with AnimatePresence ─── */
 function AnimatedHeadline() {
   const [index, setIndex] = useState(0)
@@ -254,9 +163,6 @@ export function Hero() {
     <section id="home" className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0A0A0F]">
       {/* Image slider background */}
       <HeroSlider />
-
-      {/* Floating holographic panels */}
-      <FloatingPanels />
 
       {/* Main content */}
       <motion.div
