@@ -9,6 +9,8 @@ import {
   Satellite,
   Shield,
   Camera,
+  Trash2,
+  Sprout,
   type LucideIcon,
 } from "lucide-react"
 
@@ -25,7 +27,7 @@ interface Product {
 const products: Product[] = [
   {
     name: "ART",
-    subtitle: "Autonomous Rapid Transit",
+    subtitle: "Autonomous Train Transit",
     icon: Train,
     color: "#00E5FF",
     href: "#art-pictures",
@@ -36,37 +38,7 @@ const products: Product[] = [
       "Autonomous rail systems",
     ],
     description:
-      "Next-generation autonomous rail transportation with AI-powered optimization for smart urban mobility.",
-  },
-  {
-    name: "CSP",
-    subtitle: "Thermal Solar Power",
-    icon: Sun,
-    color: "#FFB800",
-    href: "#product-csp",
-    features: [
-      "10MW to 500MW deployments",
-      "Thermal storage integration",
-      "Smart grid optimization",
-      "Utility-scale systems",
-    ],
-    description:
-      "Utility-scale concentrated solar power systems with advanced thermal storage and smart grid integration.",
-  },
-  {
-    name: "WTE",
-    subtitle: "Waste-to-Energy Plant",
-    icon: Recycle,
-    color: "#00FF88",
-    href: "#product-wte",
-    features: [
-      "AI-powered waste management",
-      "Clean energy conversion",
-      "Carbon reduction",
-      "Circular economy",
-    ],
-    description:
-      "AI-optimized waste-to-energy infrastructure converting urban waste into clean power and resources.",
+      "Next-generation autonomous train transit with AI-powered optimization for smart urban mobility.",
   },
   {
     name: "5G / 6G / AI / Satellite",
@@ -81,11 +53,11 @@ const products: Product[] = [
       "Edge AI systems",
     ],
     description:
-      "Defense-grade telecommunications infrastructure with AI-powered edge computing and satellite integration.",
+      "Defense-grade 5G, 6G, AI and satellite network infrastructure with AI-powered edge computing and satellite integration.",
   },
   {
-    name: "RBM",
-    subtitle: "Building System",
+    name: "RBM Building System",
+    subtitle: "The World's Fastest Building System",
     icon: Building2,
     color: "#FF6B35",
     href: "#rbm-pictures",
@@ -96,9 +68,38 @@ const products: Product[] = [
       "Scalable housing",
     ],
     description:
-      "Revolutionary modular building system for rapid deployment of smart infrastructure and housing.",
+      "The world's fastest building system — revolutionary modular construction for rapid deployment of smart infrastructure and housing.",
   },
-
+  {
+    name: "CSP Solar Power / Thermal Solar Power",
+    subtitle: "From 10 Megawatt to 500 Megawatt",
+    icon: Sun,
+    color: "#FFB800",
+    href: "#product-csp",
+    features: [
+      "10MW to 500MW deployments",
+      "Thermal storage integration",
+      "Smart grid optimization",
+      "Utility-scale systems",
+    ],
+    description:
+      "CSP Solar Power / Thermal Solar Power from 10 Megawatt to 500 Megawatt with advanced thermal storage and smart grid integration.",
+  },
+  {
+    name: "Waste-to-Energy Plant",
+    subtitle: "W-T-E",
+    icon: Recycle,
+    color: "#00FF88",
+    href: "#product-wte",
+    features: [
+      "AI-powered waste processing",
+      "Clean energy conversion",
+      "Carbon reduction",
+      "Circular economy",
+    ],
+    description:
+      "AI-optimized Waste-to-Energy Plant (W-T-E) infrastructure converting urban waste into clean power and resources.",
+  },
   {
     name: "Stop Corruption",
     subtitle: "Intelligence Platform",
@@ -112,22 +113,52 @@ const products: Product[] = [
       "Fraud detection",
     ],
     description:
-      "AI-driven anti-corruption platform with blockchain integrity verification and real-time fraud detection.",
+      "Stop Corruption — AI-driven anti-corruption platform with blockchain integrity verification and real-time fraud detection.",
   },
   {
-    name: "Smart AI Body Camera",
-    subtitle: "Law Enforcement",
+    name: "Waste Management",
+    subtitle: "Trash / Garbage Removal for Cities, Towns, Industrial & Residential",
+    icon: Trash2,
+    color: "#22C55E",
+    href: "#product-waste-management",
+    features: [
+      "City-wide trash collection",
+      "Industrial waste removal",
+      "Residential garbage services",
+      "Smart route optimization",
+    ],
+    description:
+      "Waste Management — trash and garbage removal for cities, towns, industrial and residential areas with AI-optimized collection routes.",
+  },
+  {
+    name: "Agriculture",
+    subtitle: "Smart Farming Solutions",
+    icon: Sprout,
+    color: "#84CC16",
+    href: "#product-agriculture",
+    features: [
+      "AI crop monitoring",
+      "Precision irrigation",
+      "Smart supply chain",
+      "Sustainable yield optimization",
+    ],
+    description:
+      "AI-powered smart agriculture solutions for precision farming, crop monitoring, and sustainable yield optimization.",
+  },
+  {
+    name: "Stop Corruption Body Cam",
+    subtitle: "5G & AI Integration",
     icon: Camera,
     color: "#06B6D4",
     href: "#body-camera",
     features: [
       "Native 5G connectivity",
-      "Real-time streaming",
-      "AI face blurring",
+      "Real-time AI streaming",
+      "Corruption evidence capture",
       "Cloud evidence management",
     ],
     description:
-      "Law-enforcement grade AI body camera with 5G streaming, edge AI processing, and secure cloud evidence management.",
+      "Stop Corruption Body Cam with 5G & AI Integration for real-time evidence capture, secure streaming, and blockchain-verified chain of custody.",
   },
 ]
 

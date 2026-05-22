@@ -12,6 +12,8 @@ import {
   Satellite,
   Shield,
   Camera,
+  Trash2,
+  Sprout,
   Info,
   Users,
   ChevronRight,
@@ -53,28 +55,14 @@ const menuItems: MenuItem[] = [
     label: "PRODUCTS",
     subItems: [
       {
-        label: "ART — Autonomous Rapid Transit",
+        label: "ART — Autonomous Train Transit",
         href: "#art-pictures",
         icon: Train,
-        description: "AI-driven autonomous rail transportation",
+        description: "AI-driven autonomous train transportation",
         color: "#00E5FF",
       },
       {
-        label: "CSP Thermal Solar Power",
-        href: "#product-csp",
-        icon: Sun,
-        description: "Utility-scale concentrated solar energy",
-        color: "#FFB800",
-      },
-      {
-        label: "WTE Waste-to-Energy",
-        href: "#product-wte",
-        icon: Recycle,
-        description: "AI-optimized waste-to-energy infrastructure",
-        color: "#00FF88",
-      },
-      {
-        label: "5G / 6G / AI / Satellite",
+        label: "5G / 6G / AI / Satellite Network",
         href: "#product-5g-6g-ai-satellite",
         icon: Satellite,
         description: "Defense-grade telecom infrastructure",
@@ -84,10 +72,23 @@ const menuItems: MenuItem[] = [
         label: "RBM Building System",
         href: "#rbm-pictures",
         icon: Building2,
-        description: "Ultra-fast modular construction",
+        description: "The world's fastest building system",
         color: "#FF6B35",
       },
-
+      {
+        label: "CSP Solar Power / Thermal Solar Power",
+        href: "#product-csp",
+        icon: Sun,
+        description: "From 10 Megawatt to 500 Megawatt",
+        color: "#FFB800",
+      },
+      {
+        label: "Waste-to-Energy Plant (W-T-E)",
+        href: "#product-wte",
+        icon: Recycle,
+        description: "AI-optimized waste-to-energy infrastructure",
+        color: "#00FF88",
+      },
       {
         label: "Stop Corruption",
         href: "#anti-corruption",
@@ -96,10 +97,24 @@ const menuItems: MenuItem[] = [
         color: "#EF4444",
       },
       {
-        label: "Smart AI Body Camera",
+        label: "Waste Management",
+        href: "#product-waste-management",
+        icon: Trash2,
+        description: "Trash / Garbage Removal for Cities & Towns",
+        color: "#22C55E",
+      },
+      {
+        label: "Agriculture",
+        href: "#product-agriculture",
+        icon: Sprout,
+        description: "Smart farming & precision agriculture",
+        color: "#84CC16",
+      },
+      {
+        label: "Stop Corruption Body Cam",
         href: "#body-camera",
         icon: Camera,
-        description: "5G streaming law enforcement camera",
+        description: "Body Cam with 5G & AI Integration",
         color: "#06B6D4",
       },
     ],
@@ -380,15 +395,8 @@ export function Navigation() {
             ))}
           </div>
 
-          {/* Desktop CTA + Mobile Menu */}
+          {/* Mobile Menu */}
           <div className="flex items-center gap-3">
-            <Button
-              className="hidden rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/10 text-sm font-medium text-[#00E5FF] transition-all hover:bg-[#00E5FF]/20 hover:shadow-[0_0_25px_rgba(0,229,255,0.3)] sm:inline-flex"
-              size="sm"
-            >
-              Partner With ARTiS
-            </Button>
-
             {/* Mobile Hamburger */}
             <Button
               variant="ghost"
@@ -441,15 +449,6 @@ export function Navigation() {
                 delay={i * 50}
               />
             ))}
-          </div>
-
-          <div className="mt-6 px-4">
-            <Button
-              className="w-full rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/10 font-medium text-[#00E5FF] transition-all hover:bg-[#00E5FF]/20 hover:shadow-[0_0_25px_rgba(0,229,255,0.3)]"
-              onClick={() => setMobileOpen(false)}
-            >
-              Partner With ARTiS
-            </Button>
           </div>
         </SheetContent>
       </Sheet>

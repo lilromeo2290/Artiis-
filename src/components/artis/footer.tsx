@@ -18,13 +18,15 @@ import NextImage from "next/image"
 
 const footerLinks = {
   Products: [
-    "Autonomous Rapid Transit",
-    "CSP Solar Power",
-    "Waste-to-Energy",
-    "5G/6G Networks",
+    "ART — Autonomous Train Transit",
+    "5G / 6G / AI / Satellite Network",
     "RBM Building System",
+    "CSP Solar Power / Thermal Solar Power",
+    "Waste-to-Energy Plant (W-T-E)",
     "Stop Corruption",
-    "AI Body Camera",
+    "Waste Management",
+    "Agriculture",
+    "Stop Corruption Body Cam",
   ],
   Company: [
     "About ARTiS",
